@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "Within \u00b7 The Oracle",
+  "name": "Within · The Oracle",
   "short_name": "Within",
   "description": "Ask the Oracle anything. Answers from your exact birth chart, Western and Vedic.",
   "start_url": "./",
@@ -22,13 +22,77 @@
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "dir": "ltr",
+  "lang": "en",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "screenshots": [
+    {
+      "src": "screenshots/welcome.webp",
+      "sizes": "1082x1922",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Welcome to the Oracle"
+    },
+    {
+      "src": "screenshots/ask.webp",
+      "sizes": "1082x1922",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Ask the Oracle anything"
+    },
+    {
+      "src": "screenshots/oracle.webp",
+      "sizes": "1082x1922",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Answers from your own birth chart"
+    },
+    {
+      "src": "screenshots/wide.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Within on a computer"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ask the Oracle",
+      "url": "./#/oracle",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Today's sky",
+      "url": "./#/today",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
