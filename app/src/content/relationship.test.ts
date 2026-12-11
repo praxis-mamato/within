@@ -1,5 +1,5 @@
 import { computeNatal } from '../astro/natal';
-import { composite, davison, kootas, relationshipTimeline, type VedicSide } from '../astro/relationship';
+import { composite, davison, isTense, kootas, relationshipTimeline, type CrossAspect, type VedicSide } from '../astro/relationship';
 import { lint } from './lint';
 import * as R from './relationship';
 import { sampleBirths } from './samples';
@@ -8,7 +8,7 @@ const strings = (x: unknown): string[] => (typeof x === 'string' ? [x] : x && ty
 
 describe('relationship library', () => {
   it('passes the content lint', () => {
-    for (const s of strings([R.DYNAMIC_TEXT, R.SYN_PAIR, R.KOOTA_TEXT, R.REL_TEXT])) expect(lint(s), s).toEqual([]);
+    for (const s of strings([R.DYNAMIC_TEXT, R.SYN_PAIR, R.TENSION_PAIR, R.TENSION_ASPECT, R.TENSION_TEXT, R.KOOTA_TEXT, R.REL_TEXT])) expect(lint(s), s).toEqual([]);
   });
 });
 
@@ -22,11 +22,35 @@ describe('relationship engine', () => {
       const secs = R.relationshipReading(computeNatal(a, now), a, computeNatal(b, now), b, 'Sam', now);
       expect(secs[0].id).toBe('r-dynamics');
       expect(secs[0].items.length).toBeGreaterThan(0);
+      expect(secs[1].id).toBe('r-tension');
       const text = secs.flatMap((s) => [s.title, s.intro ?? '', ...s.items.flatMap((x) => [x.heading, x.text, x.basis ?? '']), ...(s.tables ?? []).flatMap((t) => t.rows.flat())]);
       for (const t of text) {
         expect(t, t).not.toMatch(/undefined|NaN|\bnull\b/);
         expect(lint(t), t).toEqual([]);
       }
+    }
+  });
+  it('names the tension points: squares, oppositions and hard conjunctions', () => {
+    const tense = (aspect: CrossAspect['aspect'], a: string, b: string, orb = 1): CrossAspect => ({ a, b, aspect, orb });
+    expect(isTense(tense('square', 'Moon', 'Moon'))).toBe(true);
+    expect(isTense(tense('opposite', 'Sun', 'Venus'))).toBe(true);
+    expect(isTense(tense('conjunct', 'Moon', 'Saturn'))).toBe(true);
+    expect(isTense(tense('conjunct', 'Mars', 'Moon'))).toBe(true);
+    expect(isTense(tense('conjunct', 'Venus', 'Moon'))).toBe(false);
+    expect(isTense(tense('trine', 'Moon', 'Saturn'))).toBe(false);
+    // A tight Moon-Saturn square leads, ahead of a wide outer-planet one; trines are left out.
+    const pts = R.tensionPoints([tense('trine', 'Sun', 'Moon', 0.2), tense('square', 'Venus', 'Neptune', 5), tense('square', 'Moon', 'Saturn', 1)]);
+    expect(pts.map((x) => `${x.a}-${x.b}`)).toEqual(['Moon-Saturn', 'Venus-Neptune']);
+  });
+  it('shows a tension point for every sample pair, in the reading and on the wheel', () => {
+    for (let i = 0; i < births.length - 1; i += 2) {
+      const a = births[i];
+      const b = births[(i + 7) % (births.length - 1)];
+      const ca = computeNatal(a, now);
+      const cb = computeNatal(b, now);
+      const t = R.relationshipReading(ca, a, cb, b, 'Mom', now)[1];
+      expect(t.items[0].heading).toMatch(/square|opposite|conjunct/);
+      expect(R.biWheel(ca, a, cb, b).aspects.some(isTense)).toBe(true);
     }
   });
   it('builds a composite with cusps in order and a Davison chart at the midpoint', () => {

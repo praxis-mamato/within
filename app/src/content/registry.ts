@@ -141,6 +141,9 @@ const SOURCES: [section: string, module: string, Record<string, unknown>, [name:
   ['Relationships', 'relationship', RL as Record<string, unknown>, [
     ['DYNAMIC_TEXT', 'Relationship dynamics'],
     ['SYN_PAIR', 'Synastry pairs'],
+    ['TENSION_PAIR', 'Tension points'],
+    ['TENSION_ASPECT', 'Tension points: aspects'],
+    ['TENSION_TEXT', 'Tension points: framing'],
     ['KOOTA_TEXT', 'Vedic factors'],
     ['REL_TEXT', 'Framing'],
   ]],

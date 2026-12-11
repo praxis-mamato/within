@@ -664,7 +664,7 @@ function consultFresh(question: string, ctx: OracleContext): OracleReply {
   // With someone added, love and relationship questions also read the two charts together.
   if (ctx.other && (reply.intent === 'together' || area === 'love')) {
     const rel = relationshipReading(ctx.chart, ctx.place, ctx.other.chart, ctx.other.place, ctx.other.name, ctx.now ?? new Date())
-      .filter((s) => reply.intent === 'together' || ['r-dynamics', 'r-progressed', 'r-timeline'].includes(s.id))
+      .filter((s) => reply.intent === 'together' || ['r-dynamics', 'r-tension', 'r-progressed', 'r-timeline'].includes(s.id))
       .map((s) => ({ title: s.title, tradition: (s.id === 'r-vedic' ? 'Vedic' : 'Western') as Layer['tradition'], lines: s.items.map((i) => ({ heading: i.heading, text: i.text, basis: i.basis })) }));
     layers = reply.intent === 'together' ? rel : [...rel, ...layers];
   }

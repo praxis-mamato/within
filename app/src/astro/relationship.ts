@@ -33,6 +33,10 @@ const ASPECTS: { name: Aspect; angle: number; orb: number }[] = [
   { name: 'trine', angle: 120, orb: 6 },
   { name: 'sextile', angle: 60, orb: 4 },
 ];
+/** Bodies whose conjunctions are read as tense rather than blending (pressure, heat, depth). */
+const TENSE_CONJUNCTION = ['Mars', 'Saturn', 'Pluto'];
+/** A tension point: any square or opposition, and a conjunction to Mars, Saturn or Pluto. */
+export const isTense = (x: CrossAspect) => x.aspect === 'square' || x.aspect === 'opposite' || (x.aspect === 'conjunct' && (TENSE_CONJUNCTION.includes(x.a) || TENSE_CONJUNCTION.includes(x.b)));
 const sep = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
 const signIdx = (lon: number) => Math.floor(norm(lon) / 30);
 const DAY = 86400000;

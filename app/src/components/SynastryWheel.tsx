@@ -1,4 +1,4 @@
-import type { CrossAspect, Point } from '../astro/relationship';
+import { isTense, type CrossAspect, type Point } from '../astro/relationship';
 
 const SIZE = 340;
 const C = SIZE / 2;
@@ -54,7 +54,7 @@ export function SynastryWheel({ mine, theirs, aspects, asc, name }: { mine: Poin
           if (!pa || !pb) return null;
           const a = at(pa.lon, lineR);
           const b = at(pb.lon, lineR);
-          return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={COLOR[x.aspect]} strokeWidth={Math.max(0.8, 2.4 - x.orb / 2.5)} strokeOpacity="0.75" />;
+          return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={isTense(x) ? COLOR.square : COLOR[x.aspect]} strokeWidth={Math.max(0.8, 2.4 - x.orb / 2.5)} strokeOpacity="0.75" />;
         })}
         {inner.map(({ p, r }) => {
           const q = at(p.lon, r);

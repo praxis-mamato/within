@@ -27,7 +27,7 @@ export function PeopleSwitch() {
   );
 }
 
-/** Two charts together: the synastry wheel and the relationship's dynamics free; the full reading for subscribers. */
+/** Two charts together: the synastry wheel, the relationship's dynamics and its tension points free; the full reading for subscribers. */
 export default function RelationshipChart() {
   const { state, dispatch } = useStore();
   const [draft, setDraft] = useState<Birth>({ ...SAMPLE_BIRTH, date: '' });
@@ -73,7 +73,8 @@ export default function RelationshipChart() {
         </div>
       </div>
     );
-  const [first, ...rest] = data.sections;
+  // The dynamics and the tension points are free: an honest read names where it rubs, not only where it flows.
+  const [first, tension, ...rest] = data.sections;
   return (
     <div className="night">
       <Back to="/relationships" label="Your people" />
@@ -82,6 +83,7 @@ export default function RelationshipChart() {
       <h1>You and {p.nickname}</h1>
       <SynastryWheel mine={data.wheel.mine} theirs={data.wheel.theirs} aspects={data.wheel.aspects} asc={data.wheel.asc} name={p.nickname} />
       <ReadingBlock s={first} tab="together" />
+      <ReadingBlock s={tension} tab="together" />
       <Paywall where="relationship" what="The full relationship reading">
         {rest.map((s) => (
           <ReadingBlock key={s.id} s={s} tab={s.id === 'r-vedic' ? 'vedic' : 'together'} />
