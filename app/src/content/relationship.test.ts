@@ -42,6 +42,17 @@ describe('relationship engine', () => {
     const pts = R.tensionPoints([tense('trine', 'Sun', 'Moon', 0.2), tense('square', 'Venus', 'Neptune', 5), tense('square', 'Moon', 'Saturn', 1)]);
     expect(pts.map((x) => `${x.a}-${x.b}`)).toEqual(['Moon-Saturn', 'Venus-Neptune']);
   });
+  it('counts a meeting with Chiron as a tension point, with its own words', () => {
+    const x: CrossAspect = { a: 'Chiron', b: 'Sun', aspect: 'conjunct', orb: 2 };
+    expect(isTense(x)).toBe(true);
+    expect(R.tensionPoints([x])).toHaveLength(1);
+    const a = computeNatal({ date: '1981-07-01', time: '00:55', timePrecision: 'exact', windowMinutes: 0, lat: 39.9356, lon: -91.4099, tz: 'America/Chicago' });
+    const b = computeNatal({ date: '1985-05-09', time: '12:00', timePrecision: 'exact', windowMinutes: 0, lat: 40.7, lon: -74, tz: 'America/New_York' });
+    const secs = R.relationshipReading(a, { lat: 39.9356, lon: -91.4099 }, b, { lat: 40.7, lon: -74 }, 'Sam');
+    const rub = secs.find((s) => s.id === 'r-tension')!.items.find((i) => i.heading === 'Your Chiron conjunct Sam’s Sun')!;
+    expect(rub.text).toContain(R.TENSION_PAIR['Sun-Chiron']);
+    expect(secs[0].items.map((i) => i.heading)).toContain(R.DYNAMIC_TEXT.healing.name);
+  });
   it('shows a tension point for every sample pair, in the reading and on the wheel', () => {
     for (let i = 0; i < births.length - 1; i += 2) {
       const a = births[i];

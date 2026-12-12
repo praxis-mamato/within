@@ -1,6 +1,6 @@
 import { ENGINE } from '../astro/chart';
 import { currentTransits } from '../astro/facts';
-import { fmtDeg, type NatalChart } from '../astro/natal';
+import { fmtDeg, southNodeOf, type NatalChart } from '../astro/natal';
 import { useCharts } from '../astro/useCharts';
 import { METHOD } from '../data/fixtures';
 import { useStore } from '../state';
@@ -36,10 +36,10 @@ export function ChartTables({ chart, label }: { chart: NatalChart; label: string
               </tr>
             </thead>
             <tbody>
-              {w.planets.map((p) => (
-                <tr key={p.body}>
+              {[...w.planets.map((p) => ({ ...p, label: p.body === 'Node' ? 'North Node' : (p.body as string) })), ...(southNodeOf(chart) ? [{ ...southNodeOf(chart)!, label: 'South Node' }] : [])].map((p) => (
+                <tr key={p.label}>
                   <th scope="row">
-                    {p.body === 'Node' ? 'North Node (mean)' : p.body}
+                    {p.label}
                     {p.retrograde && <abbr title="retrograde"> ℞</abbr>}
                   </th>
                   <td>{p.sign}</td>

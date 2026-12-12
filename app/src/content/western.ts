@@ -15,6 +15,7 @@ export const PLANET_FUNCTION: Record<string, string> = {
   Uranus: 'where you want freedom and change',
   Neptune: 'where you idealize, imagine, and blur boundaries',
   Pluto: 'where you meet intensity, power, and deep change',
+  Chiron: 'the old hurt you keep tending, and the gentleness it taught you',
   Node: 'a direction of growth that can feel unfamiliar',
 };
 

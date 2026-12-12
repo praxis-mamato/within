@@ -25,6 +25,7 @@ import * as RL from './relationship';
 import * as PL from './plain';
 import * as EN from './energy';
 import * as HE from './health';
+import * as CH from './chiron';
 import committed from './approvals.json';
 import { lint } from './lint';
 
@@ -71,6 +72,16 @@ const SOURCES: [section: string, module: string, Record<string, unknown>, [name:
     ['LUNAR_PHASE', 'Lunar phases'],
     ['ELEMENT_BALANCE', 'Element balance'],
     ['MODALITY_BALANCE', 'Mode balance'],
+  ]],
+  ['Chiron and the lunar nodes', 'chiron', CH as Record<string, unknown>, [
+    ['CHIRON_SIGN', 'Chiron by sign'],
+    ['CHIRON_HOUSE', 'Chiron by house'],
+    ['CHIRON_CONTACT', 'Chiron touching a personal planet'],
+    ['NORTH_NODE_SIGN', 'North Node by sign'],
+    ['SOUTH_NODE_SIGN', 'South Node by sign'],
+    ['NODE_HOUSE', 'Nodes by house'],
+    ['CHIRON_TRANSIT', 'Chiron in transit'],
+    ['CHIRON_TEXT', 'Framing and Chiron return'],
   ]],
   ['Vedic full reading', 'vedic', V as Record<string, unknown>, [
     ['GRAHA', 'Grahas'],

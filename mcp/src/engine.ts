@@ -4,10 +4,10 @@
  * reviewed interpretations for exactly those facts. Claude writes the reading from them, following
  * the plugin's skill. Nothing here stores or logs birth details.
  */
-import { computeNatal, type NatalChart, type TimePrecision } from '../../app/src/astro/natal';
+import { computeNatal, fmtDeg, southNodeOf, type NatalChart, type TimePrecision } from '../../app/src/astro/natal';
 import { formatOffset, loadPlaces, offsetMinutes, placeLabel, searchPlaces, isValidZone, type Place } from '../../app/src/geo/places';
 import { chartInBrief, todaySky, type SkyLine } from '../../app/src/content/today';
-import { vedicReading, westernReading, type ReadingSection } from '../../app/src/content/fullReading';
+import { chironAndNodes, vedicReading, westernReading, type ReadingSection } from '../../app/src/content/fullReading';
 import { timingReading, vedicDeep, westernDeep } from '../../app/src/content/deepReading';
 import { westernPlacements } from '../../app/src/content/chartReading';
 import { relationshipReading } from '../../app/src/content/relationship';
@@ -100,10 +100,20 @@ export async function chartOverview(b: BirthArgs, now = new Date()): Promise<str
     `Western (tropical): Sun in ${c.western.planets[0].sign}, Moon in ${c.western.moonSign.certain ? c.western.moonSign.value : c.western.moonSign.options.join(' or ')}, ${c.western.ascendant.certain ? `${c.western.ascendant.value} rising` : c.western.ascendant.options.length ? `rising ${c.western.ascendant.options.join(' or ')}` : 'rising sign unknown (no birth time)'}`,
     `Vedic (sidereal, Lahiri): Moon in ${c.vedic.moonRashi.value ?? c.vedic.moonRashi.options.join(' or ')}, nakshatra ${c.vedic.moonNakshatra.certain ? `${c.vedic.nakshatra.name} pada ${c.vedic.nakshatra.pada}` : c.vedic.moonNakshatra.options.join(' or ')}, lagna ${c.vedic.lagna.certain ? c.vedic.lagna.value : 'unknown or uncertain'}`,
   ];
+  const chiron = c.western.planets.find((p) => p.body === 'Chiron');
+  const north = c.western.planets.find((p) => p.body === 'Node');
+  const south = southNodeOf(c);
+  const house = (h?: number) => (h ? `, house ${h}` : '');
+  big3.push(
+    [chiron ? `Chiron in ${chiron.sign} ${fmtDeg(chiron.degree)}${house(chiron.house)}` : 'Chiron not calculated (birth year outside 1900–2119)', north ? `North Node in ${north.sign} ${fmtDeg(north.degree)}${house(north.house)}` : '', south ? `South Node in ${south.sign} ${fmtDeg(south.degree)}${house(south.house)}` : '']
+      .filter(Boolean)
+      .join(', ') + ' (Western, tropical; true node)',
+  );
   const sky = todaySky(c, r.place, now);
   return doc('Chart overview', r.used, [
     ['Core placements', facts(big3)],
     ['Within’s reading of the core', lines(chartInBrief(c))],
+    ['Chiron and the lunar nodes', sections([chironAndNodes(c)])],
     ['Today for this chart', lines([sky.moon, ...sky.now])],
     ['Also in Within membership', 'Full natal readings in both traditions, timing (week, month, year ahead, progressions, dashas), relationship readings, and answers to the person’s own questions.'],
   ]);

@@ -4,7 +4,7 @@
  * Western temperament, with the Vedic tattvas alongside. For reflection, not prediction.
  */
 import type { NatalChart } from '../astro/natal';
-import { ascendantAndMidheaven, SIGNS, tropicalLongitude } from '../astro/chart';
+import { isPlanet, ascendantAndMidheaven, SIGNS, tropicalLongitude } from '../astro/chart';
 import type { SkyLine } from './today';
 
 export type Element = 'fire' | 'earth' | 'air' | 'water';
@@ -207,7 +207,7 @@ function weigh(points: { name: string; sign: string }[]): Balance {
 
 /** A birth chart's balance, weighted: Sun, Moon, and rising count most. */
 export function chartBalance(c: NatalChart, place?: { lat: number; lon: number }): Balance {
-  const pts: { name: string; sign: string }[] = c.western.planets.filter((p) => p.body !== 'Node').map((p) => ({ name: p.body, sign: p.sign }));
+  const pts: { name: string; sign: string }[] = c.western.planets.filter((p) => isPlanet(p.body)).map((p) => ({ name: p.body, sign: p.sign }));
   if (c.western.ascendant.certain && c.western.ascendant.value) pts.push({ name: 'Ascendant', sign: c.western.ascendant.value });
   if (place && c.timePrecision === 'exact') pts.push({ name: 'Midheaven', sign: SIGNS[Math.floor(ascendantAndMidheaven(c.utc, place.lat, place.lon).mc / 30)] });
   return weigh(pts);

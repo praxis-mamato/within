@@ -2,7 +2,7 @@
  * The fact sheet for a chart: calculated placements only, never the person's name, birth date,
  * time, place, journal, or relationship notes. Pure, so it runs in the app and in the MCP server (mcp/).
  */
-import { fmtDeg, type NatalChart } from '../astro/natal';
+import { fmtDeg, southNodeOf, type NatalChart } from '../astro/natal';
 import { allAspects, aspectPatterns, dashaCalendar, lordshipYogas, monthAhead, synastry, vargas } from '../astro/deep';
 import { vedicYogas, type ReadingSection } from './fullReading';
 import { chartArchetypes } from './archetypes';
@@ -54,6 +54,9 @@ function weekFacts(c: NatalChart, place: Place): string[] {
 
 function westernFacts(c: NatalChart): string[] {
   const f = c.western.planets.map((p) => `${p.body === 'Node' ? 'North Node' : p.body} in ${p.sign} ${fmtDeg(p.degree)}${p.house ? `, house ${p.house}` : ''}${p.retrograde ? ', retrograde' : ''} (Western, tropical)`);
+  const south = southNodeOf(c);
+  if (south) f.push(`South Node in ${south.sign} ${fmtDeg(south.degree)}${south.house ? `, house ${south.house}` : ''}, opposite the North Node (Western, tropical)`);
+  if (!c.western.planets.some((p) => p.body === 'Chiron')) f.push('Chiron not calculated: birth year outside 1900–2119 (Western)');
   if (c.western.ascendant.certain) f.push(`Rising sign ${c.western.ascendant.value} (Western)`);
   else f.push(c.western.ascendant.options.length ? `Rising sign uncertain: ${c.western.ascendant.options.join(' or ')} (Western)` : 'Rising sign and houses unknown: no birth time (Western)');
   if (!c.western.moonSign.certain) f.push(`Moon sign uncertain: ${c.western.moonSign.options.join(' or ')} (Western)`);
@@ -84,7 +87,9 @@ export function factSheet(kind: Kind, me: NatalChart, place: Place, other?: { ch
     const m = monthAhead(me, new Date(), 30, place.lat, place.lon);
     f = [
       ...me.western.planets.map((p) => `Natal ${p.body === 'Node' ? 'North Node' : p.body} in ${p.sign} ${fmtDeg(p.degree)}${p.house ? `, house ${p.house}` : ''} (Western)`),
+      ...(southNodeOf(me) ? [`Natal South Node in ${southNodeOf(me)!.sign} ${fmtDeg(southNodeOf(me)!.degree)} (Western)`] : []),
       ...weekFacts(me, place),
+      ...yearAhead(me, place.lat, place.lon, new Date(), 365, ['Chiron']).map((w) => `${w.start} to ${w.end}: transiting Chiron ${w.aspect} natal ${w.natal}${w.natal === 'Chiron' && w.aspect === 'conjunct' ? ' (Chiron return)' : ''}, closest ${w.exact.join(', ')} (Western)`),
       ...m.transits.filter((t) => t.date > new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10)).slice(0, 14).map((t) => `${t.date}: transiting ${t.transiting} ${t.aspect} natal ${t.natal}, within ${fmtDeg(t.orb)} (Western)`),
       ...m.lunar.map((l) => `${l.date}: ${l.kind} in ${l.sign}${l.house ? `, natal house ${l.house}` : ''}${l.eclipse ? ', eclipse season' : ''} (Western)`),
       ...m.stations.map((s) => `${s.date}: ${s.body} turns ${s.turns} in ${s.sign} (Western)`),

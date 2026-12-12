@@ -5,7 +5,7 @@
  * solar return, the Vedic bhava lord and dasha, and the best dates ahead. For a planet: the same
  * layers centred on that planet.
  */
-import { houseOf, lahiriAyanamsa, norm, placidusCusps, RASHIS, SIGNS, tropicalLongitude } from '../astro/chart';
+import { isPlanet, houseOf, lahiriAyanamsa, norm, placidusCusps, RASHIS, SIGNS, tropicalLongitude } from '../astro/chart';
 import { fmtDeg, type NatalChart } from '../astro/natal';
 import { allAspects, dashaCalendar, houseRulers, monthAhead, TRAD_RULER, vargas } from '../astro/deep';
 import { progressions, solarArc, solarReturn, yearAhead } from '../astro/progressions';
@@ -129,7 +129,7 @@ export function oracleLayers(c: NatalChart, place: { lat: number; lon: number },
       text: `The ${ord(house)} house is ${W.HOUSE[house].area}. With ${sign} on its cusp, it takes on ${W.SIGN_KEYWORD[sign]}, and its ruler is ${ruler}.${r ? ` Your ${ruler} sits in ${r.sign}${r.house ? `, your ${ord(r.house)} house (${W.HOUSE[r.house].area})` : ''}, so this part of life tends to work through there.` : ''}`,
       basis: `Placidus cusp ${fmtDeg(cusps[house - 1] % 30)} ${sign}`,
     });
-    const inH = c.western.planets.filter((p) => p.house && AREA_HOUSES[area].includes(p.house) && p.body !== 'Node');
+    const inH = c.western.planets.filter((p) => p.house && AREA_HOUSES[area].includes(p.house) && isPlanet(p.body));
     for (const p of inH.slice(0, 3)) natal.push({ heading: `${p.body} in your ${ord(p.house!)} house`, text: `${cap(W.PLANET_FUNCTION[p.body])}, placed in ${W.HOUSE[p.house!].area}.`, basis: `${fmtDeg(p.degree)} ${p.sign}` });
   } else if (area && !house) natal.push({ heading: 'Houses', text: LAYER_TEXT.noTime });
   for (const b of body ? [body] : [AREA_SIGNIFICATOR[area!]]) {

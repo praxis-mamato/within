@@ -4,7 +4,7 @@
  * your signs, and the dates in the next month when energy may dip or lift. Body care and timing,
  * never a medical opinion: symptoms go to a doctor.
  */
-import { houseOf, placidusCusps, SIGNS } from '../astro/chart';
+import { isPlanet, houseOf, placidusCusps, SIGNS } from '../astro/chart';
 import { fmtDeg, type NatalChart } from '../astro/natal';
 import { weekAhead } from '../astro/week';
 import type { SkyLine } from './today';
@@ -80,7 +80,7 @@ export function healthAnswer(c: NatalChart, place: { lat: number; lon: number },
   const cusps = c.timePrecision === 'exact' ? placidusCusps(c.utc, place.lat, place.lon) : null;
   if (cusps) {
     const sixth = SIGNS[Math.floor((((cusps[5] % 360) + 360) % 360) / 30)];
-    const inSixth = c.western.planets.filter((x) => x.body !== 'Node' && houseOf(x.longitude, cusps) === 6).map((x) => x.body);
+    const inSixth = c.western.planets.filter((x) => isPlanet(x.body) && houseOf(x.longitude, cusps) === 6).map((x) => x.body);
     deeper.push({ heading: `Routines that suit you: ${sixth} on your 6th house`, text: `${SIXTH_ROUTINE[sixth]}${inSixth.length ? ` With ${inSixth.join(' and ')} here, ${W.PLANET_FUNCTION[inSixth[0]]} shapes your daily habits.` : ''}` });
     const asc = SIGNS[Math.floor((((cusps[0] % 360) + 360) % 360) / 30)];
     deeper.push({ heading: `Your body’s first signals: ${asc} rising`, text: `Tradition links ${asc} with ${SIGN_BODY[asc]}.` });

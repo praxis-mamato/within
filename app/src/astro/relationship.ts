@@ -1,5 +1,5 @@
 /**
- * Two charts together: full synastry (both directions, with the North Node and angles), house
+ * Two charts together: full synastry (both directions, with Chiron, the North Node and angles), house
  * overlays, the composite chart with midpoint houses, the Davison chart (the real sky at the midpoint
  * in time and place), progressed synastry, the relationship's timeline (slow transits to the
  * composite), and the Vedic factors of compatibility read one by one. Calculation only; the words
@@ -33,19 +33,21 @@ const ASPECTS: { name: Aspect; angle: number; orb: number }[] = [
   { name: 'trine', angle: 120, orb: 6 },
   { name: 'sextile', angle: 60, orb: 4 },
 ];
-/** Bodies whose conjunctions are read as tense rather than blending (pressure, heat, depth). */
-const TENSE_CONJUNCTION = ['Mars', 'Saturn', 'Pluto'];
-/** A tension point: any square or opposition, and a conjunction to Mars, Saturn or Pluto. */
+/** Bodies whose conjunctions are read as tense rather than blending (pressure, heat, depth, an old tender spot). */
+const TENSE_CONJUNCTION = ['Mars', 'Saturn', 'Pluto', 'Chiron'];
+/** A tension point: any square or opposition, and a conjunction to Mars, Saturn, Pluto or Chiron. */
 export const isTense = (x: CrossAspect) => x.aspect === 'square' || x.aspect === 'opposite' || (x.aspect === 'conjunct' && (TENSE_CONJUNCTION.includes(x.a) || TENSE_CONJUNCTION.includes(x.b)));
 const sep = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
 const signIdx = (lon: number) => Math.floor(norm(lon) / 30);
 const DAY = 86400000;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const LUMINARY = ['Sun', 'Moon'];
+/** Points that move so slowly that two people near in age share them; contacts between two of these are skipped. */
+const SLOW_POINTS = ['Uranus', 'Neptune', 'Pluto', 'North Node', 'Chiron'];
 const FAR_ENDS = ['Descendant', 'IC'];
 const ANGLES = ['Ascendant', 'Midheaven', 'Descendant', 'IC'];
 
-/** A chart's points: the planets, the North Node, and the angles when the birth time is exact. */
+/** A chart's points: the planets, Chiron, the North Node, and the angles when the birth time is exact. */
 export function pointsOf(c: NatalChart, place: Place): Point[] {
   const pts = c.western.planets.map((p) => ({ name: p.body === 'Node' ? 'North Node' : p.body, lon: p.longitude }));
   if (c.timePrecision === 'exact') {
@@ -61,14 +63,14 @@ export function crossAspects(a: Point[], b: Point[]): CrossAspect[] {
   for (const x of a)
     for (const y of b) {
       const s = sep(x.lon, y.lon);
-      const slow = ['Uranus', 'Neptune', 'Pluto', 'North Node'].includes(x.name) && ['Uranus', 'Neptune', 'Pluto', 'North Node'].includes(y.name);
+      const slow = SLOW_POINTS.includes(x.name) && SLOW_POINTS.includes(y.name);
       if (slow) continue; // generational: the same for most people of the same age
       for (const m of ASPECTS) {
         // Angle to angle is read from the first chart's Ascendant and Midheaven only; each axis once.
         if (FAR_ENDS.includes(x.name) && ANGLES.includes(y.name)) continue;
         if (!angleAspectOk(y.name, m.name) || !angleAspectOk(x.name, m.name)) continue;
         const wide = LUMINARY.includes(x.name) || LUMINARY.includes(y.name) ? 1 : 0;
-        const tight = ANGLES.includes(x.name) || ANGLES.includes(y.name) || x.name === 'North Node' || y.name === 'North Node' ? -2 : 0;
+        const tight = ANGLES.includes(x.name) || ANGLES.includes(y.name) || x.name === 'North Node' || y.name === 'North Node' ? -2 : x.name === 'Chiron' || y.name === 'Chiron' ? -1 : 0;
         const orb = Math.abs(s - m.angle);
         if (orb <= m.orb + wide + tight) out.push({ a: x.name, b: y.name, aspect: m.name, orb });
       }

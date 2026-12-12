@@ -83,7 +83,7 @@ describe('two charts', () => {
   it('finds aspects, house overlays, and composite placements', () => {
     const s = synastry(c, b, placidusCusps(b.utc, 51.5, -0.13), placidusCusps(c.utc, pune.lat, pune.lon));
     expect(s.aspects.length).toBeGreaterThan(0);
-    expect(s.overlays.theirsInMine).toHaveLength(10);
-    expect(s.composite).toHaveLength(10);
+    expect(s.overlays.theirsInMine).toHaveLength(11); // ten planets and Chiron
+    expect(s.composite).toHaveLength(11);
   });
 });

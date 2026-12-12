@@ -145,6 +145,7 @@ const TRANSIT_PLANET_THEME: Record<string, string> = {
   Uranus: 'change and a wish for freedom',
   Neptune: 'sensitivity, ideals, and blurred lines',
   Pluto: 'deep change and questions of power',
+  Chiron: 'old hurts and how they heal',
 };
 const TRANSIT_HOW: Record<string, string> = {
   conjunct: 'focuses on',
