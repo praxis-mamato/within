@@ -3,7 +3,7 @@ import { isTense, type CrossAspect, type Point } from '../astro/relationship';
 const SIZE = 340;
 const C = SIZE / 2;
 const ZODIAC = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
-const GLYPH: Record<string, string> = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇', 'North Node': '☊', Ascendant: 'AC', Midheaven: 'MC' };
+const GLYPH: Record<string, string> = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇', Chiron: '⚷', 'North Node': '☊', Ascendant: 'AC', Midheaven: 'MC' };
 const COLOR: Record<string, string> = { conjunct: '#b98a3c', trine: '#4f7a5a', sextile: '#4f7a5a', square: '#a8492f', opposite: '#a8492f' };
 
 /**

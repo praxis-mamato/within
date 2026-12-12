@@ -4,7 +4,7 @@
  * nothing is interpretive. Interpretation lives in src/content/deep*.ts.
  */
 import * as Astronomy from 'astronomy-engine';
-import { antardashas, ascendantAndMidheaven, BODIES, houseOf, norm, placidusCusps, RASHIS, SIGNS, tropicalLongitude, type DashaPeriod } from './chart';
+import { isPlanet, antardashas, ascendantAndMidheaven, BODIES, houseOf, norm, placidusCusps, RASHIS, SIGNS, tropicalLongitude, type DashaPeriod } from './chart';
 import type { NatalChart } from './natal';
 
 const signIdx = (lon: number) => Math.floor(norm(lon) / 30);
@@ -172,11 +172,11 @@ export interface Pattern {
 export function aspectPatterns(c: NatalChart): Pattern[] {
   const asp = allAspects(c);
   const has = (a: string, b: string, kind: NatalAspect['aspect']) => asp.some((x) => x.aspect === kind && ((x.a === a && x.b === b) || (x.a === b && x.b === a)));
-  const bodies = c.western.planets.filter((p) => p.body !== 'Node').map((p) => p.body);
+  const bodies = c.western.planets.filter((p) => isPlanet(p.body)).map((p) => p.body);
   const out: Pattern[] = [];
   // Stellium: three or more planets in one sign.
   const bySign = new Map<string, string[]>();
-  for (const p of c.western.planets.filter((x) => x.body !== 'Node')) bySign.set(p.sign, [...(bySign.get(p.sign) ?? []), p.body]);
+  for (const p of c.western.planets.filter((x) => isPlanet(x.body))) bySign.set(p.sign, [...(bySign.get(p.sign) ?? []), p.body]);
   for (const [s, bs] of bySign) if (bs.length >= 3) out.push({ name: 'Stellium', bodies: bs, where: s });
   const combos = <T,>(xs: T[], k: number): T[][] => (k === 0 ? [[]] : xs.flatMap((x, i) => combos(xs.slice(i + 1), k - 1).map((r) => [x, ...r])));
   for (const [a, b, d] of combos(bodies, 3)) {
@@ -272,8 +272,8 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
 
 /** Transits from start for `days`, with the date each aspect is closest to exact (within 1°). */
 export function monthAhead(c: NatalChart, start: Date, days = 30, lat?: number, lon?: number) {
-  const movers = ['Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'] as const;
-  const targets: { name: string; lon: number }[] = c.western.planets.filter((p) => ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'].includes(p.body)).map((p) => ({ name: p.body, lon: p.longitude }));
+  const movers = ['Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Chiron'] as const;
+  const targets: { name: string; lon: number }[] = c.western.planets.filter((p) => ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Chiron'].includes(p.body)).map((p) => ({ name: p.body, lon: p.longitude }));
   if (c.timePrecision === 'exact' && lat !== undefined && lon !== undefined) {
     const am = ascendantAndMidheaven(c.utc, lat, lon);
     targets.push({ name: 'Ascendant', lon: am.asc }, { name: 'Midheaven', lon: am.mc });
@@ -286,7 +286,7 @@ export function monthAhead(c: NatalChart, start: Date, days = 30, lat?: number, 
   for (const m of movers)
     for (const t of targets)
       for (const a of T_ASPECTS) {
-        if (m === t.name && a.angle === 0) continue;
+        if (m === t.name && a.angle === 0 && m !== 'Chiron') continue;
         const orbs = pos[m].map((l) => Math.abs(sep(l, t.lon) - a.angle));
         for (let i = 1; i < orbs.length - 1; i++) {
           // Local minimum inside the window, close to exact.
@@ -294,7 +294,7 @@ export function monthAhead(c: NatalChart, start: Date, days = 30, lat?: number, 
         }
       }
   // Fast movers make many contacts; keep the meaningful ones (slow planets always; fast ones to Sun, Moon, Venus, angles).
-  const keep = transits.filter((t) => ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Mars'].includes(t.transiting) || ['Sun', 'Moon', 'Venus', 'Ascendant', 'Midheaven'].includes(t.natal));
+  const keep = transits.filter((t) => ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Chiron', 'Mars'].includes(t.transiting) || ['Sun', 'Moon', 'Venus', 'Ascendant', 'Midheaven'].includes(t.natal));
   keep.sort((x, y) => x.date.localeCompare(y.date) || x.orb - y.orb);
 
   // New and Full Moons, and whether they are eclipses.

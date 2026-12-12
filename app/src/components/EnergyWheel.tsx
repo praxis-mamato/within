@@ -4,7 +4,7 @@ import type { EnergyAspect } from '../content/energy';
 const SIZE = 340;
 const C = SIZE / 2;
 const ZODIAC = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
-const GLYPH: Record<string, string> = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇', Node: '☊' };
+const GLYPH: Record<string, string> = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇', Chiron: '⚷', Node: '☊' };
 const COLOR = { tension: '#ff8a6b', flow: '#7fd39a', fusion: '#f3d07a' };
 type Kind = keyof typeof COLOR;
 

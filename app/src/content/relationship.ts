@@ -11,7 +11,7 @@ import type { ReadingItem, ReadingSection } from './fullReading';
 import * as V from './vedic';
 import * as W from './western';
 
-export type Dynamic = 'attraction' | 'emotional' | 'communication' | 'commitment' | 'growth' | 'intensity' | 'freedom' | 'ideals' | 'direction' | 'friction';
+export type Dynamic = 'attraction' | 'emotional' | 'communication' | 'commitment' | 'growth' | 'intensity' | 'freedom' | 'ideals' | 'direction' | 'healing' | 'friction';
 
 /** What each dynamic is, and how it tends to feel when the contacts are easy or tense. */
 export const DYNAMIC_TEXT: Record<Dynamic, { name: string; ease: string; tension: string }> = {
@@ -59,6 +59,11 @@ export const DYNAMIC_TEXT: Record<Dynamic, { name: string; ease: string; tension
     name: 'Shared direction',
     ease: 'Contacts to the North Node are read as a meeting that pulls one or both of you toward growth.',
     tension: 'It can be uncomfortable as well as compelling; the growth is the point.',
+  },
+  healing: {
+    name: 'Old wounds and healing',
+    ease: 'One of you can be gentle with the other’s tender spot. This bond can help an old hurt soften.',
+    tension: 'One of you may press on the other’s tender spot without meaning to. Naming what stings, kindly, is how it becomes healing instead of hurt.',
   },
   friction: {
     name: 'Friction and anger',
@@ -123,6 +128,12 @@ export const TENSION_PAIR: Record<string, string> = {
   'Mercury-Neptune': 'Things said can go foggy: promises remembered differently, hints missed. Writing things down helps.',
   'Venus-Neptune': 'Love can lean on fantasy. Disappointment comes when the real person shows up, and that is also where real love starts.',
   'Mars-Neptune': 'Effort can get lost or misdirected between you. One of you may push while the other slips away.',
+  'Sun-Chiron': 'One of you can touch an old ache in the other’s sense of self, simply by being who you are. Said gently, this is a bond that can help you both feel more whole.',
+  'Moon-Chiron': 'Feelings meet an old hurt here. One of you may feel the other’s sore spot before either of you names it. Tenderness, and not taking it personally, helps.',
+  'Mercury-Chiron': 'Words can land on a bruise. Something said lightly may sting more than it was meant to. Asking “how did that land?” goes a long way.',
+  'Venus-Chiron': 'Love meets an old wound here: one of you may feel unlovable in a familiar way, the other may be the one who helps that soften. Patience with each other matters.',
+  'Mars-Chiron': 'One person’s push can press right on the other’s tender spot. Slowing down and saying “that hurt” plainly keeps it from turning into a fight.',
+  Chiron: 'This touches an old tender spot. It can hurt, and it’s also where real healing between you can start.',
   Jupiter: 'Generosity can tip into too much here: overpromising, overdoing, or advice that was not asked for.',
   Saturn: 'Responsibility can feel heavy or uneven between you. Patience and plain acknowledgement help.',
   Pluto: 'Depth and power meet here. Equal footing is the work.',
@@ -144,7 +155,7 @@ export const TENSION_ASPECT: Record<'square' | 'opposite' | 'conjunct', string> 
 
 export const TENSION_TEXT = {
   title: 'Where it rubs: the tension points',
-  intro: 'Every bond between two charts has places that rub. These are the contacts that ask the most of you: squares, oppositions, and meetings with Mars, Saturn or Pluto. They are often where old patterns show up, and where the most growth is.',
+  intro: 'Every bond between two charts has places that rub. These are the contacts that ask the most of you: squares, oppositions, and meetings with Mars, Saturn, Pluto or Chiron. They are often where old patterns show up, and where the most growth is.',
   none: 'No close tense contact between your personal planets. The friction between you, if any, may come from life rather than the charts.',
 };
 
@@ -173,19 +184,19 @@ const ord = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][n % 10 > 3 || Math.fl
 const fmtDate = (s: string) => new Date(`${s}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const PERSONAL = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'];
 const ROLE: Record<string, string> = {
-  Sun: 'sense of self', Moon: 'emotional needs', Mercury: 'way of talking', Venus: 'way of loving', Mars: 'drive', Jupiter: 'optimism', Saturn: 'sense of responsibility', Uranus: 'need for freedom', Neptune: 'ideals', Pluto: 'intensity', 'North Node': 'direction of growth', Ascendant: 'way of meeting the world', Midheaven: 'public direction', Descendant: 'idea of a partner', IC: 'sense of home',
+  Sun: 'sense of self', Moon: 'emotional needs', Mercury: 'way of talking', Venus: 'way of loving', Mars: 'drive', Jupiter: 'optimism', Saturn: 'sense of responsibility', Uranus: 'need for freedom', Neptune: 'ideals', Pluto: 'intensity', Chiron: 'tender spot', 'North Node': 'direction of growth', Ascendant: 'way of meeting the world', Midheaven: 'public direction', Descendant: 'idea of a partner', IC: 'sense of home',
 };
 
-const PAIR_ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'North Node', 'Ascendant', 'Midheaven', 'Descendant', 'IC'];
+const PAIR_ORDER = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Chiron', 'North Node', 'Ascendant', 'Midheaven', 'Descendant', 'IC'];
 /** The line for a tense contact: the pair's own, else the slow planet's or Node's, else the angle's. */
 function tensionLine(x: CrossAspect): string {
   const [p, q] = [x.a, x.b].sort((m, n) => PAIR_ORDER.indexOf(m) - PAIR_ORDER.indexOf(n));
-  const slow = [p, q].find((n) => ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'North Node'].includes(n));
+  const slow = [p, q].find((n) => ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Chiron', 'North Node'].includes(n));
   return TENSION_PAIR[p === q ? `${p}-${p}` : `${p}-${q}`] ?? (slow && TENSION_PAIR[slow]) ?? TENSION_PAIR[q] ?? TENSION_PAIR[p] ?? `Your ${ROLE[x.a] ?? x.a} and their ${ROLE[x.b] ?? x.b} pull in different directions.`;
 }
 /** How much a tense contact asks of the relationship: personal planets and tight orbs first. */
 const tensionWeight = (x: CrossAspect) =>
-  ([x.a, x.b].reduce((n, p) => n + (PERSONAL.includes(p) ? 2 : ['Saturn', 'Pluto'].includes(p) ? 1.5 : 1), 0)) * Math.max(0.2, 1 - x.orb / 8);
+  ([x.a, x.b].reduce((n, p) => n + (PERSONAL.includes(p) ? 2 : ['Saturn', 'Pluto', 'Chiron'].includes(p) ? 1.5 : 1), 0)) * Math.max(0.2, 1 - x.orb / 8);
 
 /** The contacts that ask the most of two people, strongest first. */
 export function tensionPoints(aspects: CrossAspect[]): CrossAspect[] {
@@ -207,6 +218,7 @@ function dynamicOf(x: CrossAspect): Dynamic | null {
   if (has('Pluto') && PERSONAL.some((p) => has(p))) return 'intensity';
   if (has('Uranus') && PERSONAL.some((p) => has(p))) return 'freedom';
   if (has('Neptune') && PERSONAL.some((p) => has(p))) return 'ideals';
+  if (has('Chiron') && PERSONAL.some((p) => has(p))) return 'healing';
   if (has('North Node') && PERSONAL.some((p) => has(p))) return 'direction';
   if (has('Moon')) return 'emotional';
   if (has('Mars')) return 'friction';
@@ -292,7 +304,7 @@ export function relationshipReading(me: NatalChart, mePlace: Place, them: NatalC
   out.push({
     id: 'r-aspects',
     title: 'Synastry: your planets and theirs',
-    intro: 'Every major contact between your charts, including the North Node and, with exact birth times, the angles.',
+    intro: 'Every major contact between your charts, including Chiron, the North Node and, with exact birth times, the angles.',
     tables: [{ caption: 'Contacts between your charts', columns: ['Yours', 'Aspect', 'Theirs', 'Orb'], rows: asp.slice(0, 24).map((x) => [x.a, x.aspect, x.b, fmtDeg(x.orb)]) }],
     items: [...asp]
       .sort((x, y) => weight(y) - weight(x) || x.orb - y.orb)

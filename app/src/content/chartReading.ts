@@ -2,13 +2,14 @@
  * Chart placement tables (free, both traditions) and the predictive sections of the
  * subscriber Timing tab: secondary progressions, solar arcs, the year ahead, and the solar return.
  */
-import { nakshatraOf, placidusCusps, SIGNS } from '../astro/chart';
+import { isPlanet, nakshatraOf, placidusCusps, SIGNS } from '../astro/chart';
 import { allAspects, houseRulers, vargas } from '../astro/deep';
-import { fmtDeg, type NatalChart } from '../astro/natal';
-import { progressions, solarArc, solarReturn, westernDignity, yearAhead } from '../astro/progressions';
+import { fmtDeg, southNodeOf, type NatalChart } from '../astro/natal';
+import { progressions, SLOW, solarArc, solarReturn, westernDignity, yearAhead } from '../astro/progressions';
 import { dignityOf, type ReadingItem, type ReadingSection } from './fullReading';
 import * as P from './progressions';
 import * as W from './western';
+import * as CH from './chiron';
 
 interface Place {
   lat: number;
@@ -20,7 +21,7 @@ const fmtDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString
 const fmtMonth = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const signOf = (lon: number) => SIGNS[Math.floor((((lon % 360) + 360) % 360) / 30)];
 const at = (lon: number) => `${fmtDeg(lon % 30)} ${signOf(lon)}`;
-const GLYPH: Record<string, string> = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇', Node: '☊', Rahu: '☊', Ketu: '☋' };
+const GLYPH: Record<string, string> = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇', Chiron: '⚷', Node: '☊', 'South Node': '☋', Rahu: '☊', Ketu: '☋' };
 const THEME: Record<string, string> = { ...W.PLANET_FUNCTION, Ascendant: 'how you meet the world', Midheaven: 'your direction and public life', Descendant: 'your partnerships', IC: 'your home and roots' };
 
 // ─── Placement tables ─────────────────────────────────────────────────────────
@@ -28,13 +29,15 @@ const THEME: Record<string, string> = { ...W.PLANET_FUNCTION, Ascendant: 'how yo
 export function westernPlacements(c: NatalChart, place: Place): ReadingSection {
   const exact = c.timePrecision === 'exact';
   const cusps = exact ? placidusCusps(c.utc, place.lat, place.lon) : null;
-  const rows = c.western.planets.map((p) => [
-    `${GLYPH[p.body] ?? ''} ${p.body === 'Node' ? 'North Node' : p.body}`,
+  const south = southNodeOf(c);
+  const listed = [...c.western.planets.map((p) => ({ ...p, label: p.body === 'Node' ? 'North Node' : (p.body as string) })), ...(south ? [{ ...south, label: 'South Node' }] : [])];
+  const rows = listed.map((p) => [
+    `${GLYPH[p.label] ?? GLYPH[p.body] ?? ''} ${p.label}`,
     p.sign,
     fmtDeg(p.degree),
     p.house ? ord(p.house) : '—',
-    p.retrograde ? 'Retrograde ℞' : 'Direct',
-    (p.body !== 'Node' && westernDignity(p.body, p.sign)) || '—',
+    p.body === 'Node' ? '—' : p.retrograde ? 'Retrograde ℞' : 'Direct',
+    (isPlanet(p.body) && westernDignity(p.body, p.sign)) || '—',
   ]);
   const tables: NonNullable<ReadingSection['tables']> = [{ caption: 'Planets', columns: ['Planet', 'Sign', 'Degree', 'House', 'Motion', 'Dignity'], rows }];
   if (cusps && c.western.ascendantDegree !== null) {
@@ -173,15 +176,18 @@ export function progressionSections(c: NatalChart, place: Place, now = new Date(
   });
 
   // The year ahead.
-  const ya = yearAhead(c, place.lat, place.lon, now);
+  const ya = yearAhead(c, place.lat, place.lon, now, 365, [...SLOW, 'Chiron']);
   out.push({
     id: 't-year',
-    title: 'The year ahead: Jupiter to Pluto',
+    title: 'The year ahead: Jupiter to Pluto, and Chiron',
     intro: P.YEAR_AHEAD_INTRO,
     items: ya.length
       ? ya.slice(0, 20).map((w) => ({
           heading: `${fmtDate(w.start)} – ${fmtDate(w.end)}: ${w.transiting} ${w.aspect} your ${w.natal}`,
-          text: P.SLOW_TRANSIT[w.transiting][w.aspect].replace('{target}', `your ${w.natal} (${THEME[w.natal]})`),
+          text:
+            w.transiting === 'Chiron' && w.natal === 'Chiron' && w.aspect === 'conjunct'
+              ? CH.CHIRON_TEXT.chironReturn
+              : (w.transiting === 'Chiron' ? CH.CHIRON_TRANSIT[w.aspect] : P.SLOW_TRANSIT[w.transiting][w.aspect]).replace('{target}', `your ${w.natal} (${THEME[w.natal]})`),
           basis: `Closest ${w.exact.map((d) => fmtDate(d)).join(', ')}${w.exact.length > 1 ? ' (retrograde passes)' : ''}`,
         }))
       : [{ heading: 'A quieter year', text: 'The slow planets make no close contacts to your birth chart in the next twelve months.' }],

@@ -63,7 +63,7 @@ describe('progressions library and chart tables', () => {
     charts.forEach((c, i) => {
       const w = westernPlacements(c, { lat: people[i].lat, lon: people[i].lon });
       const v = vedicPlacements(c);
-      expect(w.tables![0].rows).toHaveLength(11);
+      expect(w.tables![0].rows).toHaveLength(13); // ten planets, Chiron, and both nodes
       expect(v.tables![0].rows.length).toBeGreaterThanOrEqual(9);
       const cells = [...w.tables!, ...v.tables!].flatMap((t) => t.rows.flat()).join(' ');
       expect(cells).not.toMatch(/undefined|NaN/);

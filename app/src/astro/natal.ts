@@ -8,6 +8,7 @@ import {
   BODIES,
   houseOf,
   lahiriAyanamsa,
+  chironLongitude,
   meanNode,
   trueNode,
   nakshatraOf,
@@ -95,6 +96,22 @@ function uncertain<T>(values: T[]): Uncertain<T> {
 const retrograde = (body: (typeof BODIES)[number], t: Date) =>
   body !== 'Sun' && body !== 'Moon' && norm(tropicalLongitude(body, new Date(t.getTime() + 43200000)) - tropicalLongitude(body, new Date(t.getTime() - 43200000)) + 180) - 180 < 0;
 
+function chironPlacement(utc: Date, cusps: number[] | null): WesternPlacement[] {
+  const lon = chironLongitude(utc);
+  if (lon === null) return [];
+  const before = chironLongitude(new Date(utc.getTime() - 43200000)) ?? lon;
+  const after = chironLongitude(new Date(utc.getTime() + 43200000)) ?? lon;
+  return [{ ...placement('Chiron', lon, norm(after - before + 180) - 180), house: cusps ? houseOf(lon, cusps) : undefined }];
+}
+
+/** The South Node sits exactly opposite the (true) North Node. */
+export function southNodeOf(c: NatalChart): WesternPlacement | null {
+  const n = c.western.planets.find((p) => p.body === 'Node');
+  if (!n) return null;
+  const lon = norm(n.longitude + 180);
+  return { ...placement('Node', lon), house: n.house ? ((n.house + 5) % 12) + 1 : undefined };
+}
+
 export function computeNatal(b: BirthInput, now = new Date()): NatalChart {
   const known = b.timePrecision !== 'unknown';
   const { utc, offset } = localToUtc(b.date, known ? b.time || '12:00' : '12:00', b.tz);
@@ -116,6 +133,8 @@ export function computeNatal(b: BirthInput, now = new Date()): NatalChart {
   const angles = known ? ascendantAndMidheaven(utc, b.lat, b.lon) : null;
   const westernPlanets: WesternPlacement[] = [
     ...tropical.map((p) => ({ ...placement(p.body, p.lon, p.retro ? -1 : 1), house: cusps && b.timePrecision === 'exact' ? houseOf(p.lon, cusps) : undefined })),
+    // Chiron (tabulated 1900–2119; left out for a birth outside that range).
+    ...chironPlacement(utc, cusps && b.timePrecision === 'exact' ? cusps : null),
     // Western charts use the true node (Astro.com's default); Vedic Rahu and Ketu keep the mean node.
     { ...placement('Node', trueNode(utc)), body: 'Node' as const, house: cusps && b.timePrecision === 'exact' ? houseOf(trueNode(utc), cusps) : undefined },
   ];

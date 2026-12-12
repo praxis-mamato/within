@@ -127,6 +127,7 @@ export const WEEK_POINT_SHORT: Record<string, string> = {
   Uranus: 'freedom',
   Neptune: 'ideals and imagination',
   Pluto: 'power and change',
+  Chiron: 'an old tender spot',
   'North Node': 'your direction of growth',
   Ascendant: 'how you show up',
   Midheaven: 'your public direction',

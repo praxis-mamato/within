@@ -2,7 +2,7 @@
  * Chart signals for the Patterns screen: the facts a pattern rule can test, in one place.
  * Calculation only; which signals make a pattern lives in src/content/patternRules.ts.
  */
-import { ascendantAndMidheaven } from './chart';
+import { isPlanet, ascendantAndMidheaven } from './chart';
 import { allAspects, aspectPatterns } from './deep';
 import type { NatalChart } from './natal';
 import { vedicYogas } from '../content/fullReading';
@@ -37,11 +37,11 @@ export interface Signals {
 }
 
 export function signals(c: NatalChart, lat: number, lon: number): Signals {
-  const ps = c.western.planets.filter((p) => p.body !== 'Node');
+  const ps = c.western.planets.filter((p) => isPlanet(p.body));
   const sign = Object.fromEntries(ps.map((p) => [p.body, p.sign]));
   const house = Object.fromEntries(ps.map((p) => [p.body, p.house]));
   const retro = Object.fromEntries(ps.map((p) => [p.body, p.retrograde]));
-  const asp = allAspects(c);
+  const asp = allAspects(c).filter((x) => isPlanet(x.a) && isPlanet(x.b));
   // Angles join the aspect set when the time is exact (conjunctions and oppositions, 6° orb).
   const exact = c.timePrecision === 'exact';
   const angleAsp: { a: string; b: string; aspect: AspectKind; orb: number }[] = [];

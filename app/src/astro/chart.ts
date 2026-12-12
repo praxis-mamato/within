@@ -11,6 +11,7 @@
  * whole-sign houses from the lagna, Vimshottari dashas with 365.25-day years.
  */
 import * as Astronomy from 'astronomy-engine';
+import { CHIRON_COUNT, CHIRON_START_JD, CHIRON_STEP_DAYS, CHIRON_XYZ_B64 } from './chiron.data';
 
 export const ENGINE = {
   name: 'Astronomy Engine',
@@ -20,7 +21,9 @@ export const ENGINE = {
 };
 
 export const BODIES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'] as const;
-export type BodyName = (typeof BODIES)[number] | 'Node';
+export type BodyName = (typeof BODIES)[number] | 'Node' | 'Chiron';
+/** The ten planets proper: not the North Node or Chiron (no dignity, rulership, or element weight). */
+export const isPlanet = (body: string) => body !== 'Node' && body !== 'Chiron';
 
 export const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
 /** Sanskrit rashi names, same order as SIGNS. */
@@ -56,7 +59,8 @@ export function placement(body: BodyName, longitude: number, speed = 1): Placeme
 }
 
 /** Apparent geocentric longitude on the true ecliptic of date, in degrees. */
-export function tropicalLongitude(body: (typeof BODIES)[number], date: Date): number {
+export function tropicalLongitude(body: (typeof BODIES)[number] | 'Chiron', date: Date): number {
+  if (body === 'Chiron') return chironLongitude(date) ?? NaN;
   const t = Astronomy.MakeTime(date);
   if (body === 'Sun') return Astronomy.SunPosition(t).elon;
   if (body === 'Moon') return Astronomy.EclipticGeoMoon(t).lon;
@@ -88,6 +92,62 @@ export function trueNode(date: Date): number {
   const v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
   const h = [r[1] * v[2] - r[2] * v[1], r[2] * v[0] - r[0] * v[2], r[0] * v[1] - r[1] * v[0]];
   return norm((Math.atan2(h[0], -h[1]) * 180) / Math.PI);
+}
+
+let chironTable: Float32Array | null = null;
+function chironXyz(): Float32Array {
+  if (!chironTable) {
+    const bin = atob(CHIRON_XYZ_B64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    chironTable = new Float32Array(bytes.buffer);
+  }
+  return chironTable;
+}
+
+/** Years Chiron is tabulated for (the birth and transit range the app supports). */
+export const CHIRON_RANGE = { from: 1900, to: 2119 };
+
+/** Chiron's heliocentric J2000 ecliptic position (AU) at a TT Julian day, by 4-point Lagrange interpolation. */
+function chironHelio(jdTT: number): [number, number, number] | null {
+  const x = (jdTT - CHIRON_START_JD) / CHIRON_STEP_DAYS;
+  const i = Math.floor(x);
+  if (i < 1 || i + 2 >= CHIRON_COUNT) return null;
+  const f = x - i;
+  const w = [-(f * (f - 1) * (f - 2)) / 6, ((f + 1) * (f - 1) * (f - 2)) / 2, -((f + 1) * f * (f - 2)) / 2, ((f + 1) * f * (f - 1)) / 6];
+  const t = chironXyz();
+  const out: [number, number, number] = [0, 0, 0];
+  for (let k = 0; k < 4; k++) for (let c = 0; c < 3; c++) out[c] += w[k] * t[(i - 1 + k) * 3 + c];
+  return out;
+}
+
+const J2000_OBLIQUITY = 23.4392911;
+const LIGHT_DAYS_PER_AU = 0.0057755183;
+
+/**
+ * Chiron's apparent geocentric longitude on the true ecliptic of date, or null outside 1900–2119.
+ * Positions come from a Swiss Ephemeris table (chiron.data.ts); Earth, precession, and nutation from
+ * Astronomy Engine, so Chiron is reduced exactly like the planets.
+ */
+export function chironLongitude(date: Date): number | null {
+  const t = Astronomy.MakeTime(date);
+  const earth = Astronomy.HelioVector(Astronomy.Body.Earth, t);
+  const earthLater = Astronomy.HelioVector(Astronomy.Body.Earth, t.AddDays(0.01));
+  const e = J2000_OBLIQUITY * DEG;
+  let lt = 0;
+  let geo: number[] | null = null;
+  for (let k = 0; k < 2; k++) {
+    const h = chironHelio(t.tt + 2451545.0 - lt);
+    if (!h) return null;
+    // J2000 ecliptic → J2000 equator, then relative to the Earth.
+    const eq = [h[0], h[1] * Math.cos(e) - h[2] * Math.sin(e), h[1] * Math.sin(e) + h[2] * Math.cos(e)];
+    geo = [eq[0] - earth.x, eq[1] - earth.y, eq[2] - earth.z];
+    lt = Math.hypot(geo[0], geo[1], geo[2]) * LIGHT_DAYS_PER_AU;
+  }
+  // Annual aberration: shift toward the Earth's motion by v·(light time).
+  const v = [(earthLater.x - earth.x) / 0.01, (earthLater.y - earth.y) / 0.01, (earthLater.z - earth.z) / 0.01];
+  const app = new Astronomy.Vector(geo![0] + v[0] * lt, geo![1] + v[1] * lt, geo![2] + v[2] * lt, t);
+  return Astronomy.Ecliptic(app).elon;
 }
 
 /** Lahiri ayanamsa (mean, without nutation), anchored at J2000 and advanced by IAU 2006 general precession. */

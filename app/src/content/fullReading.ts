@@ -2,7 +2,7 @@
  * The full Western and Vedic readings: every placement interpreted from the libraries in
  * western.ts and vedic.ts, plus the sky right now. Rule-based; every item names its basis.
  */
-import { BODIES, nakshatraOf, norm, RASHIS, SIGNS, tropicalLongitude, lahiriAyanamsa, antardashas } from '../astro/chart';
+import { isPlanet, BODIES, nakshatraOf, norm, RASHIS, SIGNS, tropicalLongitude, lahiriAyanamsa, antardashas } from '../astro/chart';
 import { fmtDeg, type NatalChart } from '../astro/natal';
 import { currentTransits } from '../astro/facts';
 import { NAKSHATRA, LIBRARY_VERSION } from './templates';
@@ -10,6 +10,8 @@ import * as W from './western';
 import { ARCHETYPE_INTRO, chartArchetypes } from './archetypes';
 import { chartBalance, ELEMENT_INTRO, ELEMENTS, MODES, POLARITY, type Element, type Mode } from './elements';
 import * as V from './vedic';
+import * as CH from './chiron';
+import { southNodeOf } from '../astro/natal';
 
 export interface ReadingItem {
   heading: string;
@@ -28,6 +30,45 @@ export interface ReadingSection {
 
 const PERSONAL = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
 const ord = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][n % 10 > 3 || Math.floor(n / 10) === 1 ? 0 : n % 10]}`;
+
+/** Chiron by sign, house, and its closest contact; then the North and South Nodes as one axis. */
+export function chironAndNodes(c: NatalChart): ReadingSection {
+  const items: ReadingItem[] = [];
+  const chiron = c.western.planets.find((x) => x.body === 'Chiron');
+  if (chiron) {
+    const pts: { name: string; lon: number }[] = c.western.planets.filter((x) => ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'].includes(x.body)).map((x) => ({ name: x.body, lon: x.longitude }));
+    const asc = c.western.ascendant;
+    if (asc.certain && c.western.ascendantDegree !== null) pts.push({ name: 'Ascendant', lon: SIGNS.indexOf(asc.value!) * 30 + c.western.ascendantDegree });
+    const contact = pts
+      .map((x) => {
+        const sep = Math.abs(((x.lon - chiron.longitude + 540) % 360) - 180);
+        const orb = Math.min(...[0, 90, 180, 120, 60].map((a) => Math.abs(sep - a) + (a === 0 || a === 180 ? 0 : a === 90 ? 1 : 2)));
+        return { name: x.name, orb };
+      })
+      .filter((x) => x.orb <= (x.name === 'Ascendant' ? 3 : 5) && CH.CHIRON_CONTACT[x.name])
+      .sort((a, b) => a.orb - b.orb)[0];
+    items.push({
+      heading: `Chiron in ${chiron.sign}${chiron.house ? `, ${ord(chiron.house)} house` : ''}${chiron.retrograde ? ' (retrograde)' : ''}`,
+      text: [CH.CHIRON_SIGN[chiron.sign], chiron.house ? CH.CHIRON_HOUSE[chiron.house] : '', contact ? CH.CHIRON_CONTACT[contact.name] : ''].filter(Boolean).join(' '),
+      basis: `Chiron ${fmtDeg(chiron.degree)} ${chiron.sign}${chiron.house ? `, Placidus house ${chiron.house}` : ''}`,
+    });
+  } else items.push({ heading: 'Chiron not included', text: CH.CHIRON_TEXT.noChiron });
+  const north = c.western.planets.find((x) => x.body === 'Node');
+  const south = southNodeOf(c);
+  if (north && south) {
+    items.push({
+      heading: `North Node in ${north.sign}${north.house ? `, ${ord(north.house)} house` : ''}`,
+      text: `${CH.NORTH_NODE_SIGN[north.sign]}${north.house ? ` ${CH.NODE_HOUSE[north.house]}` : ''}`,
+      basis: `True node ${fmtDeg(north.degree)} ${north.sign}${north.house ? `, Placidus house ${north.house}` : ''}`,
+    });
+    items.push({
+      heading: `South Node in ${south.sign}${south.house ? `, ${ord(south.house)} house` : ''}`,
+      text: `${CH.SOUTH_NODE_SIGN[south.sign]} ${CH.CHIRON_TEXT.axis}`,
+      basis: `${fmtDeg(south.degree)} ${south.sign}, exactly opposite the North Node`,
+    });
+  }
+  return { id: 'w-chiron-nodes', title: CH.CHIRON_TEXT.title, intro: CH.CHIRON_TEXT.intro, items };
+}
 
 // ─── Western ────────────────────────────────────────────────────────────────
 
@@ -85,14 +126,13 @@ export function westernReading(c: NatalChart, now = new Date()): ReadingSection[
   for (const b of ['Uranus', 'Neptune', 'Pluto']) {
     inSigns.push({ heading: `${b} in ${p(b).sign}`, text: `A generational placement shared with people born within a few years of you: ${W.PLANET_FUNCTION[b]}, colored by ${W.SIGN_KEYWORD[p(b).sign]}. It matters most personally through its house and aspects.`, basis: `${b} ${fmtDeg(p(b).degree)} ${p(b).sign}` });
   }
-  const node = p('Node');
-  inSigns.push({ heading: `North Node in ${node.sign}`, text: `The lunar nodes point to ${W.PLANET_FUNCTION.Node}: here, toward ${W.SIGN_KEYWORD[node.sign]}, away from the comfort of ${W.SIGN_KEYWORD[SIGNS[(SIGNS.indexOf(node.sign) + 6) % 12]]}.`, basis: `Mean node ${fmtDeg(node.degree)} ${node.sign}` });
   sections.push({ id: 'w-signs', title: 'Planets in signs', intro: 'Each planet is a part of you; its sign describes the style it works in.', items: inSigns });
+  sections.push(chironAndNodes(c));
 
   // 3. Houses and chart ruler
   if (c.western.houseSystem) {
     const items: ReadingItem[] = c.western.planets
-      .filter((x) => x.house && x.body !== 'Node')
+      .filter((x) => x.house && isPlanet(x.body))
       .map((x) => ({ heading: `${x.body} in the ${W.HOUSE[x.house!].name.toLowerCase()}`, text: `${W.PLANET_FUNCTION[x.body].charAt(0).toUpperCase() + W.PLANET_FUNCTION[x.body].slice(1)} may play out most in ${W.HOUSE[x.house!].area}.`, basis: `Placidus house ${x.house}` }));
     const ruler = W.RULER[asc.value!];
     const r = p(ruler);

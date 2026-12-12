@@ -14,7 +14,9 @@ Every reading is produced **on the person's device, in about a tenth of a second
                      ▼
  2. Sky calculation  (src/astro/chart.ts)
     Astronomy Engine (MIT, open source) gives the apparent position of the Sun, Moon, and 8 planets
-    for that instant. Within's own code adds: mean lunar node, ascendant and midheaven, Placidus
+    for that instant. Chiron comes from a table generated from Swiss Ephemeris (1900–2119,
+    src/astro/chiron.data.ts; within 5 arcseconds) and is reduced like the planets.
+    Within's own code adds: true node (Western; South Node opposite) and mean node (Vedic Rahu/Ketu), ascendant and midheaven, Placidus
     houses, Lahiri ayanamsa (Vedic), whole-sign houses, 27 nakshatras and padas, Vimshottari dashas.
     Checked against Swiss Ephemeris on 6 reference charts: worst error 30 arcseconds (0.008°).
                      │
@@ -81,7 +83,8 @@ Built the same way as today: calculated facts → approved text. New calculation
 - House rulers: where the ruler of each house sits ("the ruler of your 7th is in your 10th": partnership tied to public life).
 - Aspect patterns: stelliums, T-squares, grand trines, grand crosses, yods.
 - Dominant planet and chart shape (bundle, bowl, see-saw, splay, splash).
-- Part of Fortune, Chiron, Lilith (mean), the angles' rulers.
+- Chiron (sign, house, closest personal contact) and both lunar nodes, in the free natal reading; Chiron in synastry tension points and in the year-ahead transits (including the Chiron return).
+- Part of Fortune, Lilith (mean), the angles' rulers.
 - Retrograde planets and their meaning in context.
 
 **Vedic deep natal**

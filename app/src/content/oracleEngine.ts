@@ -34,6 +34,7 @@ import type { Area, Profile } from './mirror';
 import { askOracle, areaOf, limitOf, ORACLE_REFRAME, ORACLE_TONE, type Limit, type Tone } from './oracle';
 import { chartInBrief, todaySky, type SkyLine } from './today';
 import { topicFor } from './topics';
+import { chironAndNodes } from './fullReading';
 import { WEEK_CONTACT, WEEK_MOVER, WEEK_TARGET, weekReading } from './week';
 import * as D from './deep';
 import { consulted, dayScores, oracleLayers, type Layer } from './oracleLayers';
@@ -111,7 +112,7 @@ const ord = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][n % 10 > 3 || Math.fl
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const signOf = (lon: number) => SIGNS[Math.floor((((lon % 360) + 360) % 360) / 30)];
 const signed = (a: number, b: number) => ((a - b + 540) % 360) - 180;
-const speed = (b: (typeof MOVERS)[number], t: Date) => signed(tropicalLongitude(b, new Date(t.getTime() + DAY / 2)), tropicalLongitude(b, new Date(t.getTime() - DAY / 2)));
+const speed = (b: (typeof MOVERS)[number] | 'Chiron', t: Date) => signed(tropicalLongitude(b, new Date(t.getTime() + DAY / 2)), tropicalLongitude(b, new Date(t.getTime() - DAY / 2)));
 const BODY_RE = /\b(sun|moon|mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto)\b/i;
 const bodyIn = (q: string) => {
   const m = q.match(BODY_RE);
@@ -206,7 +207,7 @@ const INTENTS: [Intent, RegExp][] = [
   ['archetype', ARCHETYPE_Q],
   ['elements', ELEMENT_Q],
   ['patterns', /\bpatterns?\b|\bwhy do i (always|keep)\b|\bkeep (repeating|doing|attracting)\b|\bstrengths?\b|\bweakness|\bwho am i\b|\bpersonality\b|\bmy gifts?\b|\bwhat am i (like|good at)\b/i],
-  ['chart', /\bmy (sun|moon|rising|ascendant|mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto|north node|node|chart|big three|signs?|nakshatra|dasha|lagna|midheaven|mc|houses?|placements?|birth chart)\b|\bwhat sign am i\b|\bwhat('s| is) my\b|\b(maha)?dasha\b|\bnakshatra\b|\bmy (rising|moon|sun) sign\b/i],
+  ['chart', /\bchiron\b|\bmy (sun|moon|rising|ascendant|mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto|north node|south node|nodes?|chart|big three|signs?|nakshatra|dasha|lagna|midheaven|mc|houses?|placements?|birth chart)\b|\bwhat sign am i\b|\bwhat('s| is) my\b|\b(maha)?dasha\b|\bnakshatra\b|\bmy (rising|moon|sun) sign\b/i],
   ['feeling', /\bwhy do i feel\b|\bi('m| am)? feel(ing)?\b|\bfeeling\b/i],
   ['cycle', /\bgoing through\b|\bchapter\b|\bphase of (my )?life\b|\bthis (year|season|chapter)\b|\blife (phase|lesson)\b|\bcycles?\b|\bwhat('s| is) (happening|going on) (to|with|in) (me|my life)\b|\bmy life\b/i],
   ['planet', BODY_RE],
@@ -469,6 +470,14 @@ function natalLines(c: NatalChart, q: string, place: { lat: number; lon: number 
       lines: [{ heading: `${asc.value} rising`, text: W.RISING[asc.value], basis: c.western.ascendantDegree !== null ? `Ascendant ${fmtDeg(c.western.ascendantDegree % 30)} ${asc.value}` : 'Ascendant' }],
       deeper: lagna && V.LAGNA[lagna] ? [{ heading: `Vedic lagna: ${lagna}`, text: V.LAGNA[lagna], basis: 'Sidereal (Lahiri), whole-sign houses' }] : [],
     };
+  }
+  // Chiron and the nodes: read together, the way the natal reading does.
+  if (/\bchiron\b|south node|\bnodes\b|north node/i.test(q)) {
+    const items = chironAndNodes(c).items;
+    const want = /\bchiron\b/i.test(q) ? 'Chiron' : /south node/i.test(q) ? 'South Node' : 'North Node';
+    const lead = items.find((i) => i.heading.startsWith(want)) ?? items[0];
+    const sign = lead.heading.match(/ in (\w+)/)?.[1] ?? '';
+    return { label: `Your ${lead.heading}`, orb: `YOUR ${want}`.toUpperCase(), points: sign, lines: [lead], deeper: items.filter((i) => i !== lead) };
   }
   const body = /north node|\bnode\b/i.test(q) ? 'Node' : /what sign am i/i.test(q) ? 'Sun' : bodyIn(q);
   if (body && p(body)) {
@@ -775,7 +784,7 @@ function answerOnly(question: string, ctx: OracleContext): OracleReply {
   const cusps = cuspsOf(c, place);
   const area = areaOf(q);
   // A question about a part of life gets that part of the chart, not a general reading.
-  const specific = /\b(rising|ascendant|lagna|nakshatra|dasha|north node|node|sun|moon|mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto)\b/i.test(q);
+  const specific = /\b(rising|ascendant|lagna|nakshatra|dasha|chiron|south node|north node|nodes?|sun|moon|mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto)\b/i.test(q);
   if (area && (['open', 'sky', 'cycle'].includes(intent) || (intent === 'chart' && !specific))) return areaAnswer(area, ctx, base);
 
   switch (intent) {
@@ -982,12 +991,12 @@ function answerOnly(question: string, ctx: OracleContext): OracleReply {
 }
 
 
-const GLYPHS: Record<string, string> = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇' };
+const GLYPHS: Record<string, string> = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇', Chiron: '⚷' };
 
 /** Every planet right now: sign, degree, retrograde, and the person's house it is moving through. */
 export function skyToday(c: NatalChart, place: { lat: number; lon: number }, now = new Date()) {
   const cusps = cuspsOf(c, place);
-  return (['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'] as const).map((b) => {
+  return (['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Chiron'] as const).map((b) => {
     const lon = tropicalLongitude(b, now);
     return { body: b, glyph: `${GLYPHS[b]}\uFE0E`, sign: signOf(lon), deg: fmtDeg(lon % 30), rx: b !== 'Sun' && b !== 'Moon' && speed(b, now) < 0, house: cusps ? `${ord(houseOf(lon, cusps))} house` : null };
   });

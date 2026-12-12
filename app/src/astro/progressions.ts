@@ -279,7 +279,7 @@ export function solarArc(c: NatalChart, lat: number, lon: number, now = new Date
 export const SLOW = ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'] as const;
 
 export interface TransitWindow {
-  transiting: (typeof SLOW)[number];
+  transiting: (typeof SLOW)[number] | 'Chiron';
   aspect: AspectName;
   natal: string;
   /** First and last day within the in-effect orb (3°), clipped to the year searched. */
@@ -292,17 +292,19 @@ export interface TransitWindow {
 /** How close a slow planet must be to count as in effect: the same orb the Oracle uses for 'in effect now'. */
 export const IN_EFFECT = 3;
 
-export function yearAhead(c: NatalChart, lat: number, lon: number, now = new Date(), days = 365): TransitWindow[] {
+/** Slow transits for the year. Pass `movers` with 'Chiron' to add Chiron's transits, including the Chiron return. */
+export function yearAhead(c: NatalChart, lat: number, lon: number, now = new Date(), days = 365, movers: readonly TransitWindow['transiting'][] = SLOW): TransitWindow[] {
   const step = 2;
   const samples = Array.from({ length: Math.floor(days / step) + 1 }, (_, i) => new Date(now.getTime() + i * step * DAY));
   const pos: Record<string, number[]> = {};
-  for (const m of SLOW) pos[m] = samples.map((d) => tropicalLongitude(m, d));
+  for (const m of movers) pos[m] = samples.map((d) => tropicalLongitude(m, d));
   const targets = natalPoints(c, lat, lon).filter((t) => !['Uranus', 'Neptune', 'Pluto'].includes(t.name));
   const out: TransitWindow[] = [];
-  for (const m of SLOW)
+  for (const m of movers)
     for (const t of targets)
       for (const a of ASPECTS) {
-        if ((m === t.name && a.angle === 0) || !angleAspectOk(t.name, a.name)) continue;
+        // A return (a planet meeting its own birth place) is read elsewhere, except Chiron's, read here.
+        if ((m === t.name && a.angle === 0 && m !== 'Chiron') || !angleAspectOk(t.name, a.name)) continue;
         const orbs = pos[m].map((l) => Math.abs(sep(l, t.lon) - a.angle));
         let i = 0;
         while (i < orbs.length) {
