@@ -9,128 +9,87 @@
     <meta property="og:title" content="Light & Shadow: Know Yourself Through Sun, Moon & Rising" />
     <meta property="og:description" content="A 6-week live astrology class for women. Six seats. Tuesdays Feb 2 to Mar 9, 2027." />
     <meta property="og:url" content="https://withinoracle.app/classes" />
-    <meta property="og:image" content="https://withinoracle.app/og.png" />
+    <meta property="og:image" content="https://lykmusmsfwvaeqxtsbrc.supabase.co/storage/v1/object/public/site/classes/light-shadow.jpg" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
     <style>
-      :root { --paper: #f7efe3; --card: #fffaf2; --ink: #3b302a; --head: #3a1a2c; --muted: #6b5d53; --clay: #a8492f; --clay-dark: #8e3c26; --dusk: #3f5a8a; --line: #dccbb6; }
+      :root { --paper: #f7efe3; --card: #fffaf2; --ink: #3b302a; --head: #3a1a2c; --muted: #6b5d53; --clay: #a8492f; --clay-dark: #8e3c26; --line: #dccbb6; }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 'Source Sans 3', system-ui, sans-serif; }
-      main { max-width: 680px; margin: 0 auto; padding: 32px 22px 64px; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.55 'Source Sans 3', system-ui, sans-serif; }
+      main { max-width: 640px; margin: 0 auto; padding: 24px 18px 56px; }
       a { color: var(--clay-dark); }
-      .top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+      .top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-bottom: 18px; }
       .top a.brand { font-weight: 600; letter-spacing: 0.25em; color: var(--head); text-decoration: none; }
       h1, h2 { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--head); font-weight: 600; line-height: 1.1; }
-      h1 { font-size: clamp(2.6rem, 8vw, 3.8rem); margin: 28px 0 6px; }
-      .sub { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.5rem; color: var(--dusk); margin: 0 0 18px; }
-      h2 { font-size: 2rem; margin: 44px 0 10px; }
-      .art { display: block; width: 100%; max-width: 420px; margin: 8px auto 0; }
-      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 22px 0; padding: 0; list-style: none; }
-      .facts li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 0.95rem; }
-      .facts strong { display: block; color: var(--head); }
-      .cta { display: inline-block; background: var(--clay); color: #fff; font-weight: 600; text-decoration: none; padding: 15px 34px; border-radius: 999px; font-size: 1.05rem; }
+      h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      h2 { font-size: 2rem; margin: 40px 0 12px; text-align: center; }
+      img.card { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 16px; background: #3a1a2c; }
+      .when { text-align: center; font-weight: 600; color: var(--head); margin: 18px 0 4px; }
+      .when span { display: block; font-weight: 400; color: var(--muted); font-size: 0.95rem; }
+      .go { text-align: center; margin: 16px 0 8px; }
+      .cta { display: inline-block; background: var(--clay); color: #fff; font-weight: 600; text-decoration: none; padding: 15px 34px; border-radius: 999px; font-size: 1.1rem; }
       .cta:hover { background: var(--clay-dark); }
-      .small { font-size: 0.9rem; color: var(--muted); }
-      ol.weeks { padding-left: 0; list-style: none; counter-reset: w; }
-      ol.weeks li { counter-increment: w; padding: 10px 0 10px 64px; position: relative; border-top: 1px solid var(--line); }
-      ol.weeks li::before { content: 'Week ' counter(w); position: absolute; left: 0; top: 12px; font-size: 0.8rem; color: var(--clay); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-      ol.weeks .date { display: block; font-size: 0.85rem; color: var(--muted); }
-      ul.gets { padding-left: 20px; }
-      ul.gets li { margin: 6px 0; }
-      .price { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-align: center; margin-top: 40px; }
-      .price .amount { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 3rem; color: var(--head); line-height: 1; margin: 6px 0; }
+      .small { font-size: 0.9rem; color: var(--muted); text-align: center; }
+      .weeks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .weeks figure { margin: 0; }
+      .weeks img { border-radius: 10px; }
+      .weeks figcaption { font-size: 0.85rem; text-align: center; color: var(--muted); margin-top: 4px; }
+      .teachers p { margin: 8px 0; }
       details { border-top: 1px solid var(--line); padding: 12px 0; }
       summary { cursor: pointer; font-weight: 600; color: var(--head); }
-      footer { margin-top: 48px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+      footer { margin-top: 40px; font-size: 0.85rem; color: var(--muted); text-align: center; }
     </style>
   </head>
   <body>
     <main>
       <div class="top">
         <a class="brand" href="/">WITHIN</a>
-        <a href="/#/class">Already in? Go to your class room</a>
+        <a href="/#/class">Already in? Your class room</a>
       </div>
 
-      <svg class="art" viewBox="0 0 420 170" role="img" aria-label="A line drawing of the Sun, the Moon and the horizon at sunrise">
-        <g fill="none" stroke="#3a1a2c" stroke-width="2" stroke-linecap="round">
-          <path d="M20 132 H400" />
-          <path d="M150 132 a60 60 0 0 1 120 0" stroke="#a8492f" />
-          <g stroke="#a8492f">
-            <path d="M210 52 v-20" /><path d="M160 72 l-14 -14" /><path d="M260 72 l14 -14" /><path d="M134 108 h-20" /><path d="M286 108 h20" />
-          </g>
-          <path d="M342 40 a22 22 0 1 0 22 30 a17 17 0 1 1 -22 -30 z" stroke="#3f5a8a" />
-          <path d="M60 150 h300" stroke-dasharray="2 8" />
-          <circle cx="78" cy="48" r="2" fill="#3f5a8a" stroke="none" /><circle cx="104" cy="28" r="1.5" fill="#3f5a8a" stroke="none" /><circle cx="300" cy="22" r="1.5" fill="#3f5a8a" stroke="none" />
-        </g>
-      </svg>
+      <h1>Light &amp; Shadow: Know Yourself Through Sun, Moon &amp; Rising</h1>
+      <img class="card" src="https://lykmusmsfwvaeqxtsbrc.supabase.co/storage/v1/object/public/site/classes/light-shadow.jpg" width="1080" height="1350" alt="Light &amp; Shadow. Know yourself through your Sun, Moon and Rising. The Aries goddess in her light and in her shadow. A 6-week live class for women with Maggie and Shannon. Tuesdays, Feb 2 to Mar 9. Six seats." />
 
-      <h1>Light &amp; Shadow</h1>
-      <p class="sub">Know yourself through your Sun, Moon &amp; Rising</p>
-      <p>A six-week live astrology class for women, with Maggie and Shannon. Six women, one small circle. You learn to read the three biggest parts of your own chart: who you are becoming, what you need to feel safe, and how you meet the world. Each one in its light, and in its shadow.</p>
-      <p>No astrology needed. If you only know your Sun sign, you are exactly who this is for.</p>
+      <p class="when">Tuesdays, Feb 2 to Mar 9, 2027<span>8:30 to 10 pm Eastern · live on video · 6 women</span></p>
+      <p class="go"><a class="cta" href="https://buy.stripe.com/6oU3cvcdRgsd6Qa69B7IY00">Take a seat · $1,200</a></p>
 
-      <ul class="facts">
-        <li><strong>Tuesdays, Feb 2 to Mar 9, 2027</strong>8:30 to 10 pm Eastern<br />(6:30 Mountain, 5:30 Pacific)</li>
-        <li><strong>Live on video</strong>Six 90-minute classes</li>
-        <li><strong>Six seats</strong>Women only</li>
-      </ul>
+      <h2>What you get</h2>
+      <img class="card" src="https://lykmusmsfwvaeqxtsbrc.supabase.co/storage/v1/object/public/site/classes/what-you-get.jpg" width="1080" height="1350" loading="lazy" alt="What you get: 6 live classes, Tuesdays, 90 minutes, on video. Your 1:1 reading, 45 minutes with Maggie or Shannon. The goddess library, every sign in her light and shadow. Group chat, just the six of you and your teachers. The Within app, full access to your chart and the Oracle. $1,200, 6 seats." />
 
-      <p><a class="cta" href="https://buy.stripe.com/6oU3cvcdRgsd6Qa69B7IY00">Take a seat · $1,200</a></p>
-
-      <h2>What your seat includes</h2>
-      <ul class="gets">
-        <li><strong>Six live classes</strong> with Maggie and Shannon, 90 minutes each.</li>
-        <li><strong>A private 1:1 reading</strong> of your chart with Maggie or Shannon, 45 minutes, booked when it suits you.</li>
-        <li><strong>The class library:</strong> the twelve sign archetypes as goddesses, each in her light and her shadow, plus the elements, the houses, and handouts to keep.</li>
-        <li><strong>A private group chat</strong> for the six of you and your hosts.</li>
-        <li><strong>Within membership</strong> through June 9, 2027, so your chart and the Oracle are with you between classes.</li>
-      </ul>
-
-      <h2>The six weeks</h2>
-      <ol class="weeks">
-        <li>Arriving, and your chart as a map<span class="date">Tuesday, February 2</span></li>
-        <li>The Sun: what lights you up<span class="date">Tuesday, February 9</span></li>
-        <li>The Moon: what you need to feel safe<span class="date">Tuesday, February 16</span></li>
-        <li>The Rising: how you meet the world<span class="date">Tuesday, February 23</span></li>
-        <li>The three together, and where they argue<span class="date">Tuesday, March 2</span></li>
-        <li>Living it, and the closing circle<span class="date">Tuesday, March 9</span></li>
-      </ol>
+      <h2>Sun, Moon &amp; Rising</h2>
+      <div class="weeks">
+        <figure><img class="card" src="https://lykmusmsfwvaeqxtsbrc.supabase.co/storage/v1/object/public/site/classes/your-sun.jpg" width="1080" height="1350" loading="lazy" alt="Your Sun: who you're becoming, in your light and in your shadow" /><figcaption>Week 2 · Feb 9</figcaption></figure>
+        <figure><img class="card" src="https://lykmusmsfwvaeqxtsbrc.supabase.co/storage/v1/object/public/site/classes/your-moon.jpg" width="1080" height="1350" loading="lazy" alt="Your Moon: what you need to feel safe" /><figcaption>Week 3 · Feb 16</figcaption></figure>
+        <figure><img class="card" src="https://lykmusmsfwvaeqxtsbrc.supabase.co/storage/v1/object/public/site/classes/your-rising.jpg" width="1080" height="1350" loading="lazy" alt="Your Rising: how you meet the world" /><figcaption>Week 4 · Feb 23</figcaption></figure>
+      </div>
+      <p class="small">No astrology needed. If you only know your Sun sign, this is for you.</p>
 
       <h2>Your teachers</h2>
-      <p><strong>Maggie</strong> has studied astrology since 2021, Western and Vedic, and reads charts live for women at turning points in their lives. She built Within so people could carry their own chart with them. She reads without scripts or scary predictions: your chart is a map of who you are, not a verdict. She lives in Montana.</p>
-      <p><strong>Shannon</strong> has studied astrology since 2022 and co-hosts Maggie's live classes. She's an attorney and a mother of three, and she lives in Hawaii.</p>
-
-      <div class="price">
-        <p class="small" style="margin: 0">Light &amp; Shadow · February 2027</p>
-        <p class="amount">$1,200</p>
-        <p class="small">Six classes, your 1:1 reading, the library, the group chat and Within membership.</p>
-        <p><a class="cta" href="https://buy.stripe.com/6oU3cvcdRgsd6Qa69B7IY00">Take a seat</a></p>
-        <p class="small" style="margin-bottom: 0">Only six seats. Enrolment closes January 29 or when the class is full.</p>
+      <div class="teachers">
+        <p><strong>Maggie</strong> has studied astrology since 2021 and built Within. She lives in Montana.</p>
+        <p><strong>Shannon</strong> has studied since 2022. She's an attorney and a mother of three, and lives in Hawaii.</p>
       </div>
+
+      <p class="go" style="margin-top: 32px"><a class="cta" href="https://buy.stripe.com/6oU3cvcdRgsd6Qa69B7IY00">Take a seat · $1,200</a></p>
+      <p class="small">Six seats. Enrolment closes January 29.</p>
 
       <h2>Questions</h2>
       <details>
         <summary>What happens after I pay?</summary>
-        <p>You go straight to your class room in Within. Sign in with the email you paid with, and you'll see the class times and call link, choose the time of your 1:1 reading, meet the group and open the library.</p>
+        <p>Sign in to Within with the same email. Your class room has the call link, the chat, the library, and a button to book your reading.</p>
       </details>
       <details>
         <summary>I don't know my birth time.</summary>
-        <p>Come anyway. Your Sun and Moon don't need it, and we'll help you find your time or work around it for your Rising.</p>
-      </details>
-      <details>
-        <summary>What if I miss a class?</summary>
-        <p>The library and the group chat are there all six weeks, so you can catch up and ask what you missed.</p>
+        <p>Come anyway. We'll help you find it.</p>
       </details>
       <details>
         <summary>Anything else?</summary>
-        <p>Write to <a href="mailto:privacy@praxisglobal.ai">privacy@praxisglobal.ai</a> and Maggie will answer.</p>
+        <p>Write to <a href="mailto:privacy@praxisglobal.ai">privacy@praxisglobal.ai</a>.</p>
       </details>
 
-      <footer>
-        <p><a href="/">Within</a> · astrology from your own chart</p>
-      </footer>
+      <footer><p><a href="/">Within</a> · astrology from your own chart</p></footer>
     </main>
   </body>
 </html>
