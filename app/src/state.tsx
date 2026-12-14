@@ -168,6 +168,7 @@ export type Event =
   | { type: 'birth/update'; birth: Birth }
   | { type: 'stale/refresh' }
   | { type: 'person/add'; nickname: string; relation?: Relation }
+  | { type: 'person/addWithBirth'; id: string; nickname: string; birth: Birth; relation?: Relation }
   | { type: 'person/select'; id: string }
   | { type: 'person/birth'; birth: Birth | null }
   | { type: 'person/archive' }
@@ -239,6 +240,8 @@ function reduceOne(s: State, e: Event): State {
       return { ...s, stale: false };
     case 'person/add':
       return { ...s, person: { id: id(), nickname: e.nickname, birth: null, status: 'active', milestones: [], relation: e.relation } };
+    case 'person/addWithBirth':
+      return { ...s, person: { id: e.id, nickname: e.nickname, birth: e.birth, status: 'active', milestones: [], relation: e.relation } };
     case 'person/select':
       return { ...s, person: s.people.find((p) => p.id === e.id) ?? s.person };
     case 'person/birth':

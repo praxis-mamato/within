@@ -122,6 +122,7 @@ export const WHY: [string, string][] = [
 export const COMPARE: [string, string, string][] = [
   ['The Oracle', '3 a day', 'Unlimited, with the full reading'],
   ['Talk to the Oracle', '—', 'A personal conversation, about what you’re living through'],
+  ['Upload any chart', '—', 'The Oracle reads it and keeps it in your library'],
   ['Timing', 'This week’s first planet', 'Every transit, progression, dasha'],
   ['Your chart', 'The core', 'Every placement, Western + Vedic'],
   ['Patterns', 'Your top two', 'All, with dates'],
