@@ -37,6 +37,8 @@
       .weeks img { border-radius: 10px; }
       .weeks figcaption { font-size: 0.85rem; text-align: center; color: var(--muted); margin-top: 4px; }
       .teachers p { margin: 8px 0; }
+      .teacher { display: flex; gap: 14px; align-items: center; }
+      .teacher img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
       details { border-top: 1px solid var(--line); padding: 12px 0; }
       summary { cursor: pointer; font-weight: 600; color: var(--head); }
       footer { margin-top: 40px; font-size: 0.85rem; color: var(--muted); text-align: center; }
@@ -69,7 +71,7 @@
       <h2>Your teachers</h2>
       <div class="teachers">
         <p><strong>Maggie</strong> has studied astrology since 2021 and built Within. She lives in Montana.</p>
-        <p><strong>Shannon</strong> has studied since 2022. She's an attorney and a mother of three, and lives in Hawaii.</p>
+        <div class="teacher"><img src="/social/shannon.jpg" width="96" height="96" alt="Shannon" /><p><strong>Shannon</strong> has studied since 2022. She's an attorney and a mother of three, and lives in Hawaii.</p></div>
       </div>
 
       <p class="go" style="margin-top: 32px"><a class="cta" href="https://buy.stripe.com/6oU3cvcdRgsd6Qa69B7IY00">Take a seat · $1,200</a></p>
