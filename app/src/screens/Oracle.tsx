@@ -273,6 +273,9 @@ export default function Oracle() {
       <p className="small oracle-hint">
         <Link to="/astrologer">Seeking a live reading… ›</Link>
       </p>
+      <p className="small oracle-hint">
+        <Link to="/charts">Upload a chart for the Oracle to read ›</Link>
+      </p>
       {info && (
         <section className="oracle-info" aria-live="polite">
           <h3>{info.title}</h3>

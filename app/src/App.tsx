@@ -29,7 +29,9 @@ import { interviewRequested, load as loadInterview } from './interview/session';
 // The template review console is for the approver only: not linked anywhere, loaded on demand.
 const ReviewConsole = lazy(() => import('./screens/Review'));
 // Connecting Within to Claude (the plugin's sign-in); public/oauth/consent/ forwards here.
+import ChartLibrary, { SavedChartScreen } from './screens/ChartLibrary';
 const ConnectClaude = lazy(() => import('./screens/ConnectClaude'));
+
 
 /** Back from Google or Apple sign-in partway through connecting Claude: return to the consent page. */
 function useResumeConsent() {
@@ -177,6 +179,8 @@ function Shell() {
               <Route path="/milestone/:id" element={<MilestoneDetail />} />
               <Route path="/growth" element={<Growth />} />
               <Route path="/oracle" element={<Oracle />} />
+              <Route path="/charts" element={<ChartLibrary />} />
+              <Route path="/charts/:id" element={<SavedChartScreen />} />
               <Route path="/astrologer" element={<Astrologer />} />
               <Route path="/relationship/chart" element={<RelationshipChart />} />
               <Route path="/moon-calendar" element={<MoonCalendar />} />
