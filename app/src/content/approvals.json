@@ -10947,11 +10947,11 @@
     },
     "oracle.ORACLE_TONE.again.lines.0": {
       "status": "approved",
-      "rev": 1,
-      "hash": "669e87b5",
+      "rev": 2,
+      "hash": "3021d42e",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracle.ORACLE_TONE.again.lines.1": {
       "status": "approved",
@@ -10963,35 +10963,35 @@
     },
     "oracle.ORACLE_REFRAME.health": {
       "status": "approved",
-      "rev": 1,
-      "hash": "0b9f3cd5",
+      "rev": 2,
+      "hash": "d6d10e97",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracle.ORACLE_REFRAME.others": {
       "status": "approved",
-      "rev": 1,
-      "hash": "10b3d5fc",
+      "rev": 2,
+      "hash": "f95053ad",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracle.ORACLE_REFRAME.legal": {
       "status": "approved",
-      "rev": 1,
-      "hash": "a3a5451a",
+      "rev": 2,
+      "hash": "ec187da4",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracle.ORACLE_REFRAME.gamble": {
       "status": "approved",
-      "rev": 1,
-      "hash": "c7d88058",
+      "rev": 2,
+      "hash": "700bdab6",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracle.ORACLE_REFRAME.unclear": {
       "status": "approved",
@@ -11027,19 +11027,19 @@
     },
     "oracle.ORACLE_TEXT.limit": {
       "status": "approved",
-      "rev": 1,
-      "hash": "f20075d0",
+      "rev": 2,
+      "hash": "a39afb94",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracle.ORACLE_TEXT.intro": {
       "status": "approved",
-      "rev": 1,
-      "hash": "1213824a",
+      "rev": 2,
+      "hash": "a3c32b49",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracleEngine.ORACLE_SAYS.welcome": {
       "status": "approved",
@@ -11051,19 +11051,19 @@
     },
     "oracleEngine.ORACLE_SAYS.invite": {
       "status": "approved",
-      "rev": 1,
-      "hash": "3cb3c6e9",
+      "rev": 2,
+      "hash": "8f349e97",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracleEngine.ORACLE_SAYS.how": {
       "status": "approved",
-      "rev": 1,
-      "hash": "ccb28b5c",
+      "rev": 2,
+      "hash": "fee93e4b",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracleEngine.ORACLE_SAYS.lastTime": {
       "status": "approved",
@@ -11075,11 +11075,11 @@
     },
     "oracleEngine.ORACLE_SAYS.quietWhen": {
       "status": "approved",
-      "rev": 1,
-      "hash": "a99a1d6f",
+      "rev": 2,
+      "hash": "4ff4bebb",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracleEngine.ORACLE_SAYS.waxing": {
       "status": "approved",
@@ -11107,19 +11107,19 @@
     },
     "oracleEngine.ORACLE_SAYS.noPerson": {
       "status": "approved",
-      "rev": 1,
-      "hash": "e9e9e14a",
+      "rev": 2,
+      "hash": "84436c9e",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracleEngine.ORACLE_SAYS.noTime": {
       "status": "approved",
-      "rev": 1,
-      "hash": "ca055e2a",
+      "rev": 2,
+      "hash": "74a0032d",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracleEngine.ORACLE_SAYS.returnNow": {
       "status": "approved",
@@ -11131,11 +11131,11 @@
     },
     "oracleEngine.ORACLE_SAYS.consult": {
       "status": "approved",
-      "rev": 1,
-      "hash": "b51ddb61",
+      "rev": 2,
+      "hash": "173c3db7",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "oracleEngine.RETURN_MEANING.Saturn": {
       "status": "approved",
@@ -12539,11 +12539,11 @@
     },
     "health.HEALTH_TEXT.boundary": {
       "status": "approved",
-      "rev": 1,
-      "hash": "2276aaae",
+      "rev": 2,
+      "hash": "b3dade60",
       "by": "Maggie",
-      "at": "2026-11-13",
-      "note": "Approved in bulk: \"publish all\""
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     },
     "health.HEALTH_TEXT.care": {
       "status": "approved",
@@ -15080,6 +15080,414 @@
       "by": "Maggie",
       "at": "2026-12-14",
       "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.TENSION_PAIR.Sun-Sun": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "ce4745a6",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Sun-Moon": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "ceb6c74f",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Moon-Moon": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "9dc52fd2",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Sun-Mercury": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "17bd3395",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Moon-Mercury": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "7f858f7b",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mercury-Mercury": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "b1f11bf8",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Sun-Venus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "f679a8da",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Moon-Venus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "082d9e2c",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Venus-Venus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "48673428",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mercury-Venus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "55481a9b",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Sun-Mars": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "eaab6e5d",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Moon-Mars": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "e8c52f16",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mercury-Mars": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "b3363011",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Venus-Mars": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "d3e2c8e4",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mars-Mars": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "2cd0c838",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Sun-Saturn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "49067252",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Moon-Saturn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "eb89fd1b",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mercury-Saturn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "1705053a",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Venus-Saturn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "85c7c284",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mars-Saturn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "6a75d4f3",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Sun-Pluto": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "3271a3cb",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Moon-Pluto": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "fe0fbec4",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mercury-Pluto": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "d53df0d5",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Venus-Pluto": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "1cab3e30",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mars-Pluto": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "2576a41f",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Sun-Uranus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "77cea6ce",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Moon-Uranus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "c5dd85b9",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mercury-Uranus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "85928029",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Venus-Uranus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "0eec32b9",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mars-Uranus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "d17b1b72",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Sun-Neptune": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "73599280",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Moon-Neptune": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "bf3b3d15",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mercury-Neptune": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "fbaf9903",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Venus-Neptune": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "dcdfaf9c",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Mars-Neptune": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "53d0b5be",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Jupiter": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "e13c9f02",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Saturn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "5cdd693c",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Pluto": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "bba22d01",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Uranus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "c1c5243a",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Neptune": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "63dde87c",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.North Node": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "0fd4ae2d",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Ascendant": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "23bc93cd",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Midheaven": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "ba60b524",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.Descendant": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "c8c914d2",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_PAIR.IC": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "78354bc9",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_ASPECT.square": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "651989fb",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_ASPECT.opposite": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "dbc7bbdc",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_ASPECT.conjunct": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "beaad498",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_TEXT.title": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "b6e119c3",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_TEXT.intro": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "31373417",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
+    },
+    "relationship.TENSION_TEXT.none": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "033e9d16",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"yes\" to the remaining pending lines (tension points, edited Oracle lines)"
     }
   }
 }
