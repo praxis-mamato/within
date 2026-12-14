@@ -4,13 +4,14 @@
 // can open it. Daily counts keep the cost under a cap.
 import Anthropic from 'npm:@anthropic-ai/sdk@0.131';
 import { admin, callingUser, cors, json } from '../_shared/clients.ts';
-import { PRICES } from '../_shared/oracleAnswer.ts';
 import { cleanPlacements, READ_SCHEMA, READ_SYSTEM, readingProblems, uploadContent, validateUpload, type ChartRead } from '../_shared/chartUpload.ts';
 
 const anthropic = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') });
 const DAILY_CAP_USD = Number(Deno.env.get('AI_DAILY_CAP_USD') ?? '10');
 const PER_DAY = Number(Deno.env.get('AI_CHART_UPLOADS_PER_DAY') ?? '20');
 const MODEL = 'claude-sonnet-5-5';
+/** Dollars per million tokens, input and output (as PRICES in _shared/oracleAnswer.ts), for the daily cost cap. */
+const PRICE: [number, number] = [2, 10];
 const MAX_CHARTS = 300;
 const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'application/pdf': 'pdf' };
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max) : '');
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: READ_SCHEMA } },
       messages: [{ role: 'user', content: uploadContent(parsed) }],
     });
-    const [pin, pout] = PRICES[MODEL];
+    const [pin, pout] = PRICE;
     micro += (response.usage.input_tokens + (response.usage.cache_read_input_tokens ?? 0) + (response.usage.cache_creation_input_tokens ?? 0)) * pin + response.usage.output_tokens * pout;
     if (response.stop_reason === 'refusal') return null;
     const text = response.content.find((b) => b.type === 'text');
