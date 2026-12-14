@@ -44,13 +44,11 @@ export const COHORTS: Cohort[] = [
     paymentLinkUrl: 'https://buy.stripe.com/6oU3cvcdRgsd6Qa69B7IY00',
     callUrl: 'https://meet.google.com/agb-fcwf-cys',
     membershipUntil: '2027-06-09T23:59:00Z',
+    // Canva public view links (view only, no sign-in needed).
     library: [
-      { title: 'The 12 zodiac sign archetypes', about: 'A goddess for each sign, with her light and her shadow.', url: 'https://www.canva.com/d/w2ldzjuXcFqG2mh' },
-      { title: 'The elements and their colours', about: 'Fire, earth, air and water, sign by sign.', url: 'https://www.canva.com/d/BzHefLYoK0Qe0VL' },
-      { title: 'The houses as rooms', about: 'The twelve houses, each furnished by its natural sign.', url: 'https://www.canva.com/d/fjIww4Orsnaa6q9' },
-      { title: 'Handout: the four elements', about: 'One page to keep beside your chart.', url: 'https://www.canva.com/d/4yFMqJgVLSSsG47' },
-      { title: 'Handout: know yourself', about: 'One page to keep beside your chart.', url: 'https://www.canva.com/d/vIhArz_yKVECCgs' },
-      { title: 'Handout: know yourself (2)', about: 'One page to keep beside your chart.', url: 'https://www.canva.com/d/iE6GT9bHu_cVTpr' },
+      { title: 'The 12 zodiac sign archetypes', about: 'A goddess for each sign, with her light and her shadow.', url: 'https://canva.link/xln87pdmqdiiwq9' },
+      { title: 'The elements and their colours', about: 'Fire, earth, air and water, sign by sign.', url: 'https://canva.link/ba2ay9i5sjwk3zs' },
+      { title: 'The houses as rooms', about: 'The twelve houses, each furnished by its natural sign.', url: 'https://canva.link/8u2k4ww7r5b6ooh' },
     ],
     weeks: [
       'Arriving, and your chart as a map',
