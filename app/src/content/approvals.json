@@ -14384,6 +14384,702 @@
       "by": "Maggie",
       "at": "2026-11-13",
       "note": "Approved in bulk: \"publish all\""
+    },
+    "western.PLANET_FUNCTION.Chiron": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "6b4d602e",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Aries": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "9af8e4f9",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Taurus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "ce893541",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Gemini": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "dbe7b97e",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Cancer": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "9df9930c",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Leo": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "30cd8df0",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Virgo": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "bf397224",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Libra": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "40826a2b",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Scorpio": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "9d60062c",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Sagittarius": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "136e93a5",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Capricorn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "8e1143ff",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Aquarius": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "502fd6a9",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_SIGN.Pisces": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "66890055",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.1": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "d714c709",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.2": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "811d2e2b",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.3": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "63a5ec94",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.4": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "ecaf5237",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.5": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "00c840f2",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.6": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "2af3ba9b",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.7": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "07ca3b41",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.8": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "386b5299",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.9": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "cbe7dc05",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.10": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "b718dbcc",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.11": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "89af36f6",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_HOUSE.12": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "4fb4c740",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_CONTACT.Sun": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "a3a8b0a9",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_CONTACT.Moon": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "0954e6a4",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_CONTACT.Mercury": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "4c32a2c4",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_CONTACT.Venus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "c94bd5f4",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_CONTACT.Mars": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "9e4be2bb",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_CONTACT.Ascendant": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "1b92fae4",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Aries": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "458619da",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Taurus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "a15a8576",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Gemini": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "691e71e3",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Cancer": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "b63134b2",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Leo": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "4ff12d7d",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Virgo": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "e2cc18b9",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Libra": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "08ee2c7b",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Scorpio": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "d4192ef3",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Sagittarius": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "98538b7b",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Capricorn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "34351015",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Aquarius": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "f00a8a70",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NORTH_NODE_SIGN.Pisces": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "826b35c6",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Aries": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "8a3a67fc",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Taurus": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "ef6a9c28",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Gemini": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "59c0d5d5",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Cancer": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "36a234ea",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Leo": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "aae7adc4",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Virgo": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "a8bdf5ea",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Libra": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "4974d837",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Scorpio": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "bc1b86f3",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Sagittarius": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "2abd15ee",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Capricorn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "e9fc0fdf",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Aquarius": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "a8005d06",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.SOUTH_NODE_SIGN.Pisces": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "2c0535fb",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.1": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "bc5037a3",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.2": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "a8c6db36",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.3": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "acd0c87c",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.4": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "aa3ed519",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.5": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "f9a08afe",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.6": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "f1eadd28",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.7": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "7dd69474",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.8": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "73222737",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.9": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "8abd76b0",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.10": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "259282d0",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.11": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "9f70e24d",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.NODE_HOUSE.12": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "0a6a30a4",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TRANSIT.conjunct": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "bac8e60b",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TRANSIT.sextile": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "700af7c6",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TRANSIT.square": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "0ea2e291",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TRANSIT.trine": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "70a85e08",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TRANSIT.opposite": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "538b7312",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TEXT.title": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "0487c255",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TEXT.intro": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "f117323a",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TEXT.chironReturn": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "379f8473",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TEXT.noChiron": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "8e0b79bc",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "chiron.CHIRON_TEXT.axis": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "f65b4b54",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "week.WEEK_POINT_SHORT.Chiron": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "a85e0745",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.DYNAMIC_TEXT.healing.name": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "be73f355",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.DYNAMIC_TEXT.healing.ease": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "d70a97d6",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.DYNAMIC_TEXT.healing.tension": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "53ac1e8f",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.TENSION_PAIR.Sun-Chiron": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "bdb27513",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.TENSION_PAIR.Moon-Chiron": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "01f7bf27",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.TENSION_PAIR.Mercury-Chiron": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "06e25d93",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.TENSION_PAIR.Venus-Chiron": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "c79ee8fd",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.TENSION_PAIR.Mars-Chiron": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "f5551ddf",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
+    },
+    "relationship.TENSION_PAIR.Chiron": {
+      "status": "approved",
+      "rev": 1,
+      "hash": "3e39eff1",
+      "by": "Maggie",
+      "at": "2026-12-14",
+      "note": "Approved: \"approve new wording and merge\" (Chiron and lunar nodes, PR #23)"
     }
   }
 }
