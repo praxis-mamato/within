@@ -24,6 +24,9 @@ Deno.serve(async (req) => {
     const hint = body.appleTokenType === 'access_token' ? 'access_token' : 'refresh_token';
     appleRevoked = await revokeAppleToken(token, hint).catch(() => false);
   }
+  // Uploaded chart files (their rows go with the user).
+  const { data: files } = await admin.storage.from('charts').list(user.id, { limit: 1000 });
+  if (files?.length) await admin.storage.from('charts').remove(files.map((f) => `${user.id}/${f.name}`));
   const { error } = await admin.auth.admin.deleteUser(user.id);
   if (error) return json({ error: 'Couldn’t delete the account. Try again.' }, 500);
   return json({ deleted: true, appleRevoked });
