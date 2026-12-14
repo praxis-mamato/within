@@ -4,6 +4,7 @@ import { StoreProvider, useStore } from './state';
 import { TabBar } from './components/ui';
 import { LogoMark } from './components/Illustrations';
 import { Gift } from './screens/Gift';
+import { ClassRoom } from './screens/ClassRoom';
 import Onboarding from './screens/Onboarding';
 import Today from './screens/Today';
 import Oracle from './screens/Oracle';
@@ -97,6 +98,7 @@ function Routed() {
         }
       />
       <Route path="/gift" element={<Gift />} />
+      <Route path="/class" element={<ClassRoom />} />
       <Route path="*" element={<Shell />} />
     </Routes>
     </>
