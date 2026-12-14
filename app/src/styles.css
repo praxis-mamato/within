@@ -841,3 +841,19 @@ details > summary { cursor: pointer; margin: 8px 0; }
 .gift-code { font-family: ui-monospace, monospace; font-size: 1.4rem; letter-spacing: 0.08em; margin: 16px 0; word-break: break-all; }
 .gift .row { display: flex; gap: 12px; flex-wrap: wrap; }
 @media print { .no-print, .tabbar { display: none !important; } .gift-card { border: 2px solid #000; color: #000; } }
+
+/* Class room (live group classes) */
+.class-room main { display: grid; gap: 16px; padding-bottom: 48px; align-content: start; min-height: 0; }
+.class-room h1 { margin-bottom: 0; }
+.class-weeks { padding-left: 0; list-style: none; margin: 12px 0 16px; display: grid; gap: 10px; }
+.class-weeks li { padding: 10px 12px; border-left: 3px solid var(--line); }
+.class-weeks li.next { border-left-color: var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; }
+.class-weeks li.past { opacity: 0.6; }
+.class-library { padding-left: 18px; display: grid; gap: 10px; margin: 8px 0 0; }
+.class-chat { max-height: 420px; overflow-y: auto; display: grid; gap: 10px; padding: 8px 0; }
+.class-msg { background: var(--surface-2); border-radius: 12px; padding: 8px 12px; max-width: 88%; }
+.class-msg.mine { background: var(--accent-soft); justify-self: end; }
+.class-msg p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.class-msg .link { margin-left: 8px; padding: 0; }
+.class-send { display: grid; gap: 8px; margin-top: 8px; }
+.class-send textarea { min-height: 64px; }

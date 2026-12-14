@@ -3,6 +3,7 @@ import { SignInButtons } from '../components/Paywall';
 import { MiniOrb } from '../components/OracleBoard';
 import { Back } from '../components/ui';
 import { useAccount } from '../services/AccountContext';
+import { COHORT_READING_PACKAGE } from '../services/cohort';
 import { IN_PLAY_APP, PLAY_APP_TEXT } from '../services/config';
 import { bookAstrologer, fmtUsd, myBookings, PACKAGES, packageById, pickSlot, readingSlots, takenSlots, type Booking } from '../services/astrologer';
 import { track } from '../services/telemetry';
@@ -13,7 +14,7 @@ const STATUS: Record<string, string> = { paid: 'Paid', scheduled: 'Scheduled', c
 const when = (d: Date, tz?: string) => d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: tz });
 
 /** After paying: choose the first reading's time from the astrologer's open hours. */
-function SlotPicker({ booking, onPicked }: { booking: Booking; onPicked: () => void }) {
+export function SlotPicker({ booking, onPicked }: { booking: Booking; onPicked: () => void }) {
   const [slots, setSlots] = useState<Date[] | null>(null);
   const [chosen, setChosen] = useState<Date | null>(null);
   const [busy, setBusy] = useState(false);
@@ -157,7 +158,7 @@ export default function Astrologer() {
           <ul className="booking-list">
             {bookings.map((x) => (
               <li key={x.id} className="card">
-                <strong>{packageById(x.package_id)?.name ?? x.package_id}</strong> · {fmtUsd(x.amount)}
+                <strong>{packageById(x.package_id)?.name ?? (x.package_id === COHORT_READING_PACKAGE ? 'Your 1:1 reading (with your class)' : x.package_id)}</strong> · {x.amount ? fmtUsd(x.amount) : 'included'}
                 <span className="small muted" style={{ display: 'block' }}>
                   {new Date(x.created_at).toLocaleDateString()} · {STATUS[x.status] ?? x.status}
                 </span>

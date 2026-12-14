@@ -1022,7 +1022,8 @@ const marker = '<p style="margin-top: 40px; font-size: 0.95rem">';
 const home = readFileSync(landing, 'utf8');
 if (home.includes(marker)) writeFileSync(landing, home.replace(marker, `${examplesHtml(1, ' style="text-align:left;margin-top:40px"')}${proofHtml(' style="list-style:none;padding:0;margin:32px 0 0;line-height:1.9"')}${reviewsHtml(' style="text-align:left"')}${marker}`));
 
-const urls = ['', ...pages.map((p) => p.path)];
+// classes.html is a hand-written page in public/ (the live group classes).
+const urls = ['', 'classes', ...pages.map((p) => p.path)];
 writeFileSync(
   join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`,
