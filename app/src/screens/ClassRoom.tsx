@@ -50,7 +50,7 @@ function Reading() {
   return (
     <section className="card" aria-labelledby="rd-h">
       <h2 id="rd-h" style={{ marginTop: 0 }}>Your 1:1 reading</h2>
-      <p className="small">A private 45-minute reading of your chart, included with your seat. It means most after week 3, once you have the words for your Sun, Moon and Rising.</p>
+      <p className="small">A private 45-minute reading of your chart with Maggie or Shannon, included with your seat. It means most after week 3, once you have the words for your Sun, Moon and Rising.</p>
       {!booking ? (
         <p className="small muted">Your reading is being set up. Check back in a minute.</p>
       ) : booking.first_slot ? (
