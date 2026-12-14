@@ -37,8 +37,8 @@ export const COHORTS: Cohort[] = [
     hosts: 'Maggie and Shannon',
     amount: 120000,
     seats: 6,
-    // Tuesdays 8:30 pm Eastern (01:30 UTC the next day), Feb 2 to Mar 9, 2027.
-    sessions: ['2027-02-03T01:30:00Z', '2027-02-10T01:30:00Z', '2027-02-17T01:30:00Z', '2027-02-24T01:30:00Z', '2027-03-03T01:30:00Z', '2027-03-10T01:30:00Z'],
+    // Mondays 8 pm Eastern (01:00 UTC the next day), Feb 1 to Mar 8, 2027.
+    sessions: ['2027-02-02T01:00:00Z', '2027-02-09T01:00:00Z', '2027-02-16T01:00:00Z', '2027-02-23T01:00:00Z', '2027-03-02T01:00:00Z', '2027-03-09T01:00:00Z'],
     minutes: 90,
     paymentLinkId: 'plink_1UmeRkFE5pHE9OJKPDh0sT0H',
     paymentLinkUrl: 'https://buy.stripe.com/6oU3cvcdRgsd6Qa69B7IY00',
