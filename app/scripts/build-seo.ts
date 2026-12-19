@@ -979,6 +979,7 @@ ${CONTACT ? `<h2>Contact</h2><p>Questions or requests: <a href="mailto:${CONTACT
 // Link in bio (Instagram, TikTok): one tap to each thing worth opening.
 function links() {
   const L: [string, string][] = [
+    [`${SITE}classes`, 'Light & Shadow: live class for women, starts Feb 1'],
     [SITE, 'Ask the Oracle, free'],
     [`${SITE}astrology-today/`, 'Astrology today: the planets right now'],
     [`${SITE}#/gift`, 'Give a year with the Oracle (gift)'],
