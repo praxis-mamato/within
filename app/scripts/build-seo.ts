@@ -976,29 +976,7 @@ ${CONTACT ? `<h2>Contact</h2><p>Questions or requests: <a href="mailto:${CONTACT
   });
 }
 
-// Link in bio (Instagram, TikTok): one tap to each thing worth opening.
-function links() {
-  const L: [string, string][] = [
-    [`${SITE}classes`, 'Light & Shadow: live class for women, starts Feb 1'],
-    [SITE, 'Ask the Oracle, free'],
-    [`${SITE}astrology-today/`, 'Astrology today: the planets right now'],
-    [`${SITE}#/gift`, 'Give a year with the Oracle (gift)'],
-    [`${SITE}mercury-retrograde/`, 'Mercury retrograde: dates and your rising sign'],
-    [`${SITE}moon-calendar/`, 'New and Full Moon calendar'],
-    [`${SITE}synastry/`, 'Compare two charts'],
-    [`${SITE}#/astrologer`, 'Seeking a live reading…'],
-  ];
-  pages.push({
-    path: 'links/',
-    title: 'Within · The Oracle: links',
-    description: 'Ask the Oracle anything, free. Answers from your exact birth chart, Western and Vedic.',
-    h1: 'Ask the stars anything',
-    plain: true,
-    body: `<p class="lede" style="text-align:center">Answers from your exact birth chart, Western and Vedic, in seconds.</p><div style="display:grid;gap:12px;margin:28px 0">${L.map(([h, t], i) => `<a class="btn" style="text-align:center;${i ? 'background:transparent;color:#f1e6d8;border:1px solid rgba(226,194,126,.6)' : ''}" href="${h}">${t}</a>`).join('')}</div>${proofHtml()}`,
-  });
-}
-
-links();
+// Link in bio (/links/) is a hand-made page: app/public/links/index.html.
 moonCalendar();
 retrogrades();
 mercuryRetrograde();
