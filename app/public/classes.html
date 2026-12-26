@@ -39,6 +39,12 @@
       .teachers p { margin: 8px 0; }
       .teacher { display: flex; gap: 14px; align-items: center; }
       .teacher img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+      .note { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 18px; margin: 28px 0 8px; }
+      .note .faces { display: flex; justify-content: center; gap: 14px; margin-bottom: 12px; }
+      .note .faces img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--line); }
+      .note h2 { margin: 0 0 10px; font-size: 1.7rem; }
+      .note p { margin: 0 0 12px; }
+      .note .sig { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.35rem; color: var(--head); margin: 4px 0 0; }
       details { border-top: 1px solid var(--line); padding: 12px 0; }
       summary { cursor: pointer; font-weight: 600; color: var(--head); }
       footer { margin-top: 40px; font-size: 0.85rem; color: var(--muted); text-align: center; }
@@ -57,6 +63,15 @@
       <p class="when">Mondays, Feb 1 to Mar 8, 2027<span>8 to 9:30 pm Eastern · live on video · 6 women</span></p>
       <p class="go"><a class="cta" href="https://buy.stripe.com/6oU3cvcdRgsd6Qa69B7IY00">Take a seat · $1,200</a></p>
 
+      <section class="note" aria-labelledby="note-h">
+        <div class="faces"><img src="/social/maggie.jpg" width="104" height="104" alt="Maggie" /><img src="/social/shannon.jpg" width="104" height="104" alt="Shannon" /></div>
+        <h2 id="note-h">Hi, we're Maggie and Shannon</h2>
+        <p>I'm Maggie. I've worked in cyber security for over 20 years, I'm a mom of two, and I've been studying astrology since 2021. Shannon is an attorney and a mom of three in Hawaii, and she's been studying since 2022. We're not mystics. We're two busy women who found that our charts helped us understand ourselves.</p>
+        <p>Light &amp; Shadow is a small class: six women and the two of us, on video, six Monday nights. We'll look at your own Sun, Moon and Rising, the best of each and the shadow side too. From week two you'll pair up and read each other's charts. And each of you gets a private 45-minute reading with one of us.</p>
+        <p>If you've ever read your horoscope and thought "that's not quite me", come and find out why.</p>
+        <p class="sig">Maggie &amp; Shannon</p>
+      </section>
+
       <h2>What you get</h2>
       <img class="card" src="https://lykmusmsfwvaeqxtsbrc.supabase.co/storage/v1/object/public/site/classes/what-you-get-mondays.jpg" width="1080" height="1350" loading="lazy" alt="What you get: 6 live classes, Mondays, 90 minutes, on video. Your 1:1 reading, 45 minutes with Maggie or Shannon. The goddess library, every sign in her light and shadow. Group chat, just the six of you and your teachers. The Within app, full access to your chart and the Oracle. $1,200, 6 seats." />
 
@@ -67,12 +82,6 @@
         <figure><img class="card" src="https://lykmusmsfwvaeqxtsbrc.supabase.co/storage/v1/object/public/site/classes/your-rising.jpg" width="1080" height="1350" loading="lazy" alt="Your Rising: how you meet the world" /><figcaption>Week 4 · Feb 22</figcaption></figure>
       </div>
       <p class="small">No astrology needed. If you only know your Sun sign, this is for you.</p>
-
-      <h2>Your teachers</h2>
-      <div class="teachers">
-        <div class="teacher"><img src="/social/maggie.jpg" width="96" height="96" alt="Maggie" /><p><strong>Maggie</strong> has studied astrology since 2021 and built Within. She has worked in cyber security for over 20 years, is a mother of two and a cycle breaker, and lives in Montana.</p></div>
-        <div class="teacher"><img src="/social/shannon.jpg" width="96" height="96" alt="Shannon" /><p><strong>Shannon</strong> has studied since 2022. She's an attorney and a mother of three, and lives in Hawaii.</p></div>
-      </div>
 
       <p class="go" style="margin-top: 32px"><a class="cta" href="https://buy.stripe.com/6oU3cvcdRgsd6Qa69B7IY00">Take a seat · $1,200</a></p>
       <p class="small">Six seats. Enrolment closes January 29.</p>
@@ -88,7 +97,7 @@
       </details>
       <details>
         <summary>Anything else?</summary>
-        <p>Write to <a href="mailto:privacy@praxisglobal.ai">privacy@praxisglobal.ai</a>.</p>
+        <p>Send us a message on Instagram, <a href="https://www.instagram.com/withintheoracle/">@withintheoracle</a>, or write to <a href="mailto:privacy@praxisglobal.ai">privacy@praxisglobal.ai</a>.</p>
       </details>
 
       <footer><p><a href="/">Within</a> · astrology from your own chart</p></footer>
