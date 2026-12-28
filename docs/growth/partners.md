@@ -64,3 +64,4 @@ Subject: A perk for your members: their birth chart, read in full
 | 2026-10-26 | all | Deal-maker now at 56 prospects, 30 pitches drafted; brief set: stop adding, get sends done | 0 sent, 0 replies |
 | 2026-11-02 | all | Deal-maker following the Oct 26 brief: no new prospects; 3 one-line DMs ready in outbox/2026-11-03.md | 0 sent, 0 replies |
 | 2026-11-09 | all | Still nothing sent; deal-maker holding at 64 prospects and 40 drafts | 0 sent, 0 replies |
+| 2026-12-28 | all | Still nothing sent after 12 weeks; recommend pausing app-partner outreach and focusing on class invitations | 0 sent, 0 replies |

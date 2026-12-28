@@ -60,3 +60,7 @@ Actual still **$9.99, 1 member**; about $230 behind pace with 6 days left. Forec
 
 Month one closed at **$9.99 cash, 1 paying member** against $240 and 6. Month two, from `STRATEGY.md`: **likely 4 paying members, about $40–400 cash** (monthly or yearly mix; gifts count as cash, not members), low 2, stretch 10. Stated plainly: the likely case needs one live partner or a working reel format, and neither has started.
 Checkpoints: Nov 23 (first read of tracking and partner replies), Dec 7 (proof point: a named channel produces a paying stranger).
+
+## Update Dec 28, 2026
+
+Month two (Nov 13 – Dec 12) closed with no new paying member that I can confirm (figures not refreshed; see `2026-12-28.md`). The revenue plan is now the **Light & Shadow** class: 6 seats at $1,200, enrolment closes Jan 29, 2027. **Target: 3 seats ($3,600); stretch 6 ($7,200); low 1.** Honest forecast: 0–2 from cold traffic, 3–6 only with personal invitations.
